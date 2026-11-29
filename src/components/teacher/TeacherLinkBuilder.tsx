@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { I18nProvider, useI18n } from "../../lib/i18n/react";
 import type { Dict, Lang } from "../../lib/i18n/core";
 import { SITE } from "../../config/site";
-import { browserLoader } from "@sambungayat/quiz-engine/quran/loader";
+import { browserLoader } from "../../lib/quran/browserLoader";
 import { newSeed } from "@sambungayat/quiz-engine/quiz/rng";
 import type { QuizConfig } from "@sambungayat/quiz-engine/quiz/types";
 import { DEFAULT_CONFIG, encodeConfig } from "@sambungayat/quiz-engine/quiz/url";

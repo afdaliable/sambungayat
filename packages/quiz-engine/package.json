@@ -6,8 +6,25 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean"
+  },
   "exports": {
-    ".": "./src/index.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
     "./*": "./src/*.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0"
   }
 }

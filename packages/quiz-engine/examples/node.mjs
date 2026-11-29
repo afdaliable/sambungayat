@@ -4,7 +4,7 @@ import { URL } from "node:url";
 import { register } from "tsx/esm/api";
 
 register();
-const { createLoader, generateQuiz } = await import("@sambungayat/quiz-engine");
+const { createLoader, generateQuiz } = await import("@sambungayat/quiz-engine/index");
 
 const dataRoot = new URL("../../../public/data/v1/", import.meta.url);
 const loader = createLoader(async (path) =>

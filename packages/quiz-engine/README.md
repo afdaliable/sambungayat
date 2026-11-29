@@ -13,15 +13,17 @@ Status: internal workspace package, not published yet.
 ```ts
 import { createLoader, generateQuiz, type QuizConfig } from "@sambungayat/quiz-engine";
 
-const loader = createLoader(async (path) => (await fetch(`/data/v1/${path}`)).json());
-const config: QuizConfig = {
-  mode: "sambung",
-  scope: { kind: "juz", juz: [30] },
-  count: 10,
-  difficulty: "mudah",
-  seed: "kelas-5a",
-};
-const { questions } = generateQuiz(config, await loader.load(config.scope));
+async function createQuiz(loadJson: (path: string) => Promise<unknown>) {
+  const loader = createLoader(loadJson);
+  const config: QuizConfig = {
+    mode: "sambung",
+    scope: { kind: "juz", juz: [30] },
+    count: 10,
+    difficulty: "mudah",
+    seed: "kelas-5a",
+  };
+  return generateQuiz(config, await loader.load(config.scope));
+}
 ```
 
 ## Node example
@@ -34,11 +36,11 @@ npm run data:fetch -- --missing-only && npm run data:build
 node packages/quiz-engine/examples/node.mjs
 ```
 
-The example reads the files from disk and prints five questions as JSON. Running it again with the same data and seed gives identical output.
+The example runs the engine from source, reads the files from disk and prints five questions as JSON. No separate engine build is needed. Running it again with the same data and seed gives identical output.
 
 ## Data format
 
-[`scripts/build-data.ts`](../../scripts/build-data.ts) writes the v1 files to `public/data/v1/`. The paths passed to the loader's JSON callback are relative to that directory:
+[`scripts/build-data.ts`](../../scripts/build-data.ts) writes the v1 files to `public/data/v1/`. The loader's `loadJson` callback receives paths relative to that directory and returns parsed JSON:
 
 - `index.json`: array of surah metadata, including number, slug, Arabic and Latin names, revelation type, ayah count, juz membership and whether to show the Basmalah as a header.
 - `juz.json`: array of juz records with a juz number, inclusive `start` and `end` references (`{ s, a }` for surah and ayah numbers), and a list of surah numbers.
@@ -47,4 +49,6 @@ The example reads the files from disk and prints five questions as JSON. Running
 
 ## Compatibility contract
 
-The RNG key (`mode|scope|difficulty|seed`), generator logic, tier order and `neededSurahs` define every shared link. Changing any of them is a breaking change (new salt or major version). `tests/unit/scope-pins.test.ts` pins the output.
+The RNG key (`mode|scope|difficulty|seed`), generator logic, tier order and `neededSurahs` define every shared link. Changing any of them is a breaking change (new salt or major version).
+
+[`tests/unit/scope-pins.test.ts`](../../tests/unit/scope-pins.test.ts) pins the first five question IDs for all six modes using fixed configs and a fixed seed. Updating an output pin is a breaking change: version the change, and treat it as semver-major once the package is published.
