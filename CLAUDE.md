@@ -80,4 +80,4 @@ Astro 5.x (`@vite-pwa/astro` peer range), `@astrojs/react` 4.x, TypeScript ~6.0 
 
 ## Quiz engine package
 - The engine lives in `packages/quiz-engine` (npm workspace `@sambungayat/quiz-engine`, `private` until first publish). It holds `quiz/*`, `quran/{loader,normalize,scope,tokenize,types}` and `reciters.ts`. ESLint forbids any import outside the package's own files, so keep it free of app/UI/Node code. The app imports it as `@sambungayat/quiz-engine/<path>` (source TS, no build step yet).
-- The engine ships no Quran data; callers supply it through `createLoader(fetchJson)`. The CONTRACT above becomes a semver-major break once the package is published.
+- The engine ships no Quran data; callers supply it through `createLoader(fetchJson)`. The app's `src/lib/quran/browserLoader.ts` provides `browserLoader` and `DATA_ROOT` for browser requests to `/data/v1/`. The CONTRACT above becomes a semver-major break once the package is published.

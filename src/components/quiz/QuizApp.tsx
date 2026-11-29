@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { I18nProvider, useI18n } from "../../lib/i18n/react";
 import type { Dict, Lang } from "../../lib/i18n/core";
-import { browserLoader } from "@sambungayat/quiz-engine/quran/loader";
+import { browserLoader } from "../../lib/quran/browserLoader";
 import type { JuzMeta, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import { generateQuiz } from "@sambungayat/quiz-engine/quiz/engine";
 import { newSeed } from "@sambungayat/quiz-engine/quiz/rng";

@@ -13,18 +13,20 @@ Status: internal workspace package, not published yet.
 ```ts
 import { createLoader, generateQuiz, type QuizConfig } from "@sambungayat/quiz-engine";
 
-const loader = createLoader(async (path) => (await fetch(`/data/v1/${path}`)).json());
-const config: QuizConfig = {
-  mode: "sambung",
-  scope: { kind: "juz", juz: [30] },
-  count: 10,
-  difficulty: "mudah",
-  seed: "kelas-5a",
-};
-const { questions } = generateQuiz(config, await loader.load(config.scope));
+async function createQuiz(loadJson: (path: string) => Promise<unknown>) {
+  const loader = createLoader(loadJson);
+  const config: QuizConfig = {
+    mode: "sambung",
+    scope: { kind: "juz", juz: [30] },
+    count: 10,
+    difficulty: "mudah",
+    seed: "kelas-5a",
+  };
+  return generateQuiz(config, await loader.load(config.scope));
+}
 ```
 
-The data layout the loader expects is produced by `scripts/build-data.ts` in the repo root.
+The data layout the loader expects is produced by `scripts/build-data.ts` in the repo root. The caller's `loadJson` receives relative paths and returns parsed JSON.
 
 ## Compatibility contract
 
