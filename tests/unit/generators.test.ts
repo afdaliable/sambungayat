@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { createLoader, type QuranData } from "../../src/lib/quran/loader";
-import { normalizeArabic } from "../../src/lib/quran/normalize";
-import { HAS_LETTER } from "../../src/lib/quran/tokenize";
-import type { Ayah } from "../../src/lib/quran/types";
-import { generateQuiz } from "../../src/lib/quiz/engine";
-import type { Difficulty, Question, QuizConfig, QuizMode, Scope } from "../../src/lib/quiz/types";
+import { createLoader, type QuranData } from "@sambungayat/quiz-engine/quran/loader";
+import { normalizeArabic } from "@sambungayat/quiz-engine/quran/normalize";
+import { HAS_LETTER } from "@sambungayat/quiz-engine/quran/tokenize";
+import type { Ayah } from "@sambungayat/quiz-engine/quran/types";
+import { generateQuiz } from "@sambungayat/quiz-engine/quiz/engine";
+import type { Difficulty, Question, QuizConfig, QuizMode, Scope } from "@sambungayat/quiz-engine/quiz/types";
 import { diskLoader, loadAll } from "./helpers";
 
 const SEEDS = 300;

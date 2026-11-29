@@ -40,7 +40,7 @@ flowchart LR
 | [`src/pages/`](../src/pages) → [`src/views/`](../src/views)                                      | Thin routes delegate to views with a `lang` prop.                                          |
 | [`BaseLayout.astro`](../src/layouts/BaseLayout.astro)                                            | Locale, SEO, settings before first paint, service worker registration, and native startup. |
 | [`components/quiz/`](../src/components/quiz), [`components/teacher/`](../src/components/teacher) | Quiz setup, play, results, and teacher link/recap islands.                                 |
-| [`lib/quiz/`](../src/lib/quiz), [`lib/quran/`](../src/lib/quran)                                 | Seeded generation, URL configuration, scope, loading, and text comparison.                 |
+| [`lib/quiz/`](../packages/quiz-engine/src/quiz), [`lib/quran/`](../src/lib/quran)                | Seeded generation, URL configuration, scope, loading, and text comparison.                 |
 | [`lib/storage/`](../src/lib/storage), [`lib/native/`](../src/lib/native)                         | Local progress/settings and lazily loaded Capacitor integrations.                          |
 | [`scripts/`](../scripts), [`data/`](../data), [`locales/`](../locales)                           | Build tools, Quran source/edition configuration, and UI catalogs.                          |
 | [`functions/`](../functions), [`migrations/`](../migrations), [`android/`](../android)           | Optional API and D1 schema; native Android project.                                        |
@@ -69,13 +69,13 @@ Indonesian routes have no prefix. Other languages use `/<code>/`, for example `/
 
 The builder removes the BOM and matches the first four normalized words to separate the leading Basmalah. Al-Fatihah retains it as ayah 1, At-Taubah has no Basmalah header, and the Basmalah within An-Naml is retained. Use `ar` or tokens for rendering; `arNorm` is only for comparison. Never hand-edit Quran text, raw inputs, or generated files. [`verify-data.ts`](../scripts/verify-data.ts) checks numbering, counts, juz boundaries, text/token invariants, and Basmalah rules.
 
-The [loader](../src/lib/quran/loader.ts) fetches metadata plus only the surahs needed by the scope. It reuses pending requests and evicts failures so they can be retried. Non-Indonesian quiz translations are loaded separately; the answer can fall back to Indonesian. [`reciters.ts`](../src/config/reciters.ts) maps reciter IDs to EveryAyah URLs (`SSSAAA.mp3`, three digits each for surah and ayah). Keep those IDs stable and run `npm run data:verify-audio` when changing the catalog.
+The [loader](../packages/quiz-engine/src/quran/loader.ts) fetches metadata plus only the surahs needed by the scope. It reuses pending requests and evicts failures so they can be retried. Non-Indonesian quiz translations are loaded separately; the answer can fall back to Indonesian. [`reciters.ts`](../packages/quiz-engine/src/reciters.ts) maps reciter IDs to EveryAyah URLs (`SSSAAA.mp3`, three digits each for surah and ayah). Keep those IDs stable and run `npm run data:verify-audio` when changing the catalog.
 
 **Versioning:** Pages caches `/data/v1/*` as immutable for one year. Bump the data path before shipping changed data at existing URLs. Search for `data/v1` in the build/verify scripts, loaders (including translations), static views/layout, early-fetch scripts, PWA rules, and [`_headers`](../public/_headers); move them together. Review the [data licensing notes](data-licenses.md) before adding editions or redistributing data.
 
 ## 4. Quiz and sharing contracts
 
-Example: [`/kuis?mode=sambung&scope=juz:30&n=10&d=mudah&seed=contoh`](https://sambungayat.com/kuis?mode=sambung&scope=juz:30&n=10&d=mudah&seed=contoh). [`url.ts`](../src/lib/quiz/url.ts) validates:
+Example: [`/kuis?mode=sambung&scope=juz:30&n=10&d=mudah&seed=contoh`](https://sambungayat.com/kuis?mode=sambung&scope=juz:30&n=10&d=mudah&seed=contoh). [`url.ts`](../packages/quiz-engine/src/quiz/url.ts) validates:
 
 | Parameter | Accepted values                                                                                                                     |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -84,7 +84,7 @@ Example: [`/kuis?mode=sambung&scope=juz:30&n=10&d=mudah&seed=contoh`](https://sa
 | `n`, `d`  | 5, 10 or 20 questions; `mudah` or `sulit`.                                                                                          |
 | `seed`    | 1–40 lowercase ASCII letters, digits, or hyphens. On initial load a missing/invalid seed is replaced if all other fields are valid. |
 
-[`generateQuiz(config, data)`](../src/lib/quiz/engine.ts) shuffles eligible prompts and builds questions with seeded randomness. The RNG key is `mode|scope|difficulty|seed`. Count is excluded: a smaller quiz is a prefix of a larger one given the same key and data. Use `getView`, not `data.surahs` directly: `neededSurahs` adds immediate neighbors to in-scope surahs so generation is identical with full or partial data. Juz and ayah-range scopes filter prompts by ayah. In `sambung` and `sebelum`, the answer can be just outside the selected ayah range but stays in the same surah.
+[`generateQuiz(config, data)`](../packages/quiz-engine/src/quiz/engine.ts) shuffles eligible prompts and builds questions with seeded randomness. The RNG key is `mode|scope|difficulty|seed`. Count is excluded: a smaller quiz is a prefix of a larger one given the same key and data. Use `getView`, not `data.surahs` directly: `neededSurahs` adds immediate neighbors to in-scope surahs so generation is identical with full or partial data. Juz and ayah-range scopes filter prompts by ayah. In `sambung` and `sebelum`, the answer can be just outside the selected ayah range but stays in the same surah.
 
 | Mode                          | Correct answer and eligibility                                                                       |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------- |

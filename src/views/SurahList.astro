@@ -2,7 +2,7 @@
 import { DEFAULT_LANG, getDict, localePath, t, tp, type Lang } from "../lib/i18n";
 import { readFileSync } from "node:fs";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import type { SurahMeta } from "../lib/quran/types";
+import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 
 const surahs = JSON.parse(readFileSync("public/data/v1/index.json", "utf8")) as SurahMeta[];
 interface Props {

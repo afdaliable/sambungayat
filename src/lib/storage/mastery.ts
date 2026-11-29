@@ -1,4 +1,4 @@
-import type { QuizMode } from "../quiz/types";
+import type { QuizMode } from "@sambungayat/quiz-engine/quiz/types";
 import { readJson, writeJson } from "./index";
 
 export type MasteryCell = { attempts: number; correct: number; lastPlayed: string };

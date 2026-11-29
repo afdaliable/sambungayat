@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { BOM, normalizeArabic } from "../src/lib/quran/normalize";
-import { tokenize } from "../src/lib/quran/tokenize";
-import type { Ayah, JuzMeta, SurahFile, SurahMeta } from "../src/lib/quran/types";
+import { BOM, normalizeArabic } from "@sambungayat/quiz-engine/quran/normalize";
+import { tokenize } from "@sambungayat/quiz-engine/quran/tokenize";
+import type { Ayah, JuzMeta, SurahFile, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 
 type RawAyah = { number: number; text: string; numberInSurah: number; juz: number; page: number };
 type RawSurah = {

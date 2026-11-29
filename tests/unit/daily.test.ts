@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dailyShareText, formatCountdown, msUntilNextDaily } from "../../src/lib/quiz/daily";
+import { dailyShareText, formatCountdown, msUntilNextDaily } from "@sambungayat/quiz-engine/quiz/daily";
 
 describe("daily helpers", () => {
   it("counts down to Jakarta midnight", () => {

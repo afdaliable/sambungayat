@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { useI18n } from "../../lib/i18n/react";
-import type { Question } from "../../lib/quiz/types";
+import type { Question } from "@sambungayat/quiz-engine/quiz/types";
 
 const MARK = {
   ok: "M4.5 12.5l5 5L19.5 6.5",

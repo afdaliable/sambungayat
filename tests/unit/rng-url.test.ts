@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { dailySeed, jakartaDate } from "../../src/lib/quiz/daily";
-import { createRng, newSeed } from "../../src/lib/quiz/rng";
-import { DEFAULT_CONFIG, decodeConfig, encodeConfig } from "../../src/lib/quiz/url";
-import type { QuizConfig } from "../../src/lib/quiz/types";
+import { dailySeed, jakartaDate } from "@sambungayat/quiz-engine/quiz/daily";
+import { createRng, newSeed } from "@sambungayat/quiz-engine/quiz/rng";
+import { DEFAULT_CONFIG, decodeConfig, encodeConfig } from "@sambungayat/quiz-engine/quiz/url";
+import type { QuizConfig } from "@sambungayat/quiz-engine/quiz/types";
 
 const seq = (seed: string) => {
   const r = createRng(seed);

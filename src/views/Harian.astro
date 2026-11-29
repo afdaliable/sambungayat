@@ -18,7 +18,7 @@ const islandDict = getDict(lang, ["quiz", "settings", "teacher", "lib", "common"
 >
   <script slot="head" is:inline>
     // Start downloading quiz data while the JS bundle loads (the browser HTTP cache serves it to the loader later).
-    // Mirrors neededSurahs() in src/lib/quran/scope.ts: scope surahs plus one neighbour each side.
+    // Mirrors neededSurahs() in packages/quiz-engine/src/quran/scope.ts: scope surahs plus one neighbour each side.
     (() => {
       const get = (p) => fetch("/data/v1/" + p).then((r) => r.json());
       const warm = (list) => {

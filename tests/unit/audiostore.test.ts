@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { audioUrl, parseAudioUrl } from "../../src/config/reciters";
+import { audioUrl, parseAudioUrl } from "@sambungayat/quiz-engine/reciters";
 import {
   AUDIO_CACHE,
   createWebAudioStore,

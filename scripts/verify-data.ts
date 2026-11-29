@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
-import { BOM, normalizeArabic } from "../src/lib/quran/normalize";
-import { HAS_LETTER } from "../src/lib/quran/tokenize";
-import type { JuzMeta, SurahFile, SurahMeta } from "../src/lib/quran/types";
+import { BOM, normalizeArabic } from "@sambungayat/quiz-engine/quran/normalize";
+import { HAS_LETTER } from "@sambungayat/quiz-engine/quran/tokenize";
+import type { JuzMeta, SurahFile, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 
 const DIR = "public/data/v1";
 const errors: string[] = [];

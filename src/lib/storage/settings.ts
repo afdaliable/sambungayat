@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { DEFAULT_RECITER, type ReciterId } from "../../config/reciters";
+import { DEFAULT_RECITER, type ReciterId } from "@sambungayat/quiz-engine/reciters";
 import { PREFIX, readJson, writeJson } from "./index";
 
 export type ArabicSize = "S" | "M" | "L" | "XL";

@@ -1,4 +1,4 @@
-import type { Option, OptionLabel } from "../../lib/quiz/types";
+import type { Option, OptionLabel } from "@sambungayat/quiz-engine/quiz/types";
 import { useI18n } from "../../lib/i18n/react";
 import AyahText from "./AyahText";
 

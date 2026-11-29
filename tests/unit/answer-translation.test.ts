@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import AnswerTranslation from "../../src/components/quiz/AnswerTranslation";
-import type { Question } from "../../src/lib/quiz/types";
+import type { Question } from "@sambungayat/quiz-engine/quiz/types";
 import messages from "../../locales/en/quiz.json";
 
 const hooks = vi.hoisted(() => ({

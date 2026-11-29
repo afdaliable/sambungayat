@@ -3,10 +3,10 @@ import { useCallback, useEffect, useState } from "react";
 import { I18nProvider, useI18n } from "../../lib/i18n/react";
 import type { Dict, Lang } from "../../lib/i18n/core";
 import { SITE } from "../../config/site";
-import { browserLoader } from "../../lib/quran/loader";
-import { newSeed } from "../../lib/quiz/rng";
-import type { QuizConfig } from "../../lib/quiz/types";
-import { DEFAULT_CONFIG, encodeConfig } from "../../lib/quiz/url";
+import { browserLoader } from "@sambungayat/quiz-engine/quran/loader";
+import { newSeed } from "@sambungayat/quiz-engine/quiz/rng";
+import type { QuizConfig } from "@sambungayat/quiz-engine/quiz/types";
+import { DEFAULT_CONFIG, encodeConfig } from "@sambungayat/quiz-engine/quiz/url";
 import QuizSetup from "../quiz/QuizSetup";
 
 export default function TeacherLinkBuilder({ lang, dict }: { lang: Lang; dict: Dict }) {

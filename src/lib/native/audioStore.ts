@@ -1,7 +1,7 @@
 import { Capacitor } from "@capacitor/core";
 import { Directory, Filesystem } from "@capacitor/filesystem";
 import { FileTransfer } from "@capacitor/file-transfer";
-import { audioUrl, type ReciterId } from "../../config/reciters";
+import { audioUrl, type ReciterId } from "@sambungayat/quiz-engine/reciters";
 import type { AudioStore, Ref } from "../audioCache";
 import { downloadRefs } from "../audioCache";
 

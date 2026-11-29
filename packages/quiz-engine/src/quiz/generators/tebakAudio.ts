@@ -1,4 +1,4 @@
-import { audioUrl, DEFAULT_RECITER } from "../../../config/reciters";
+import { audioUrl, DEFAULT_RECITER } from "../../reciters";
 import {
   assembleOptions,
   ayahKey,

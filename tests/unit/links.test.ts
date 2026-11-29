@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { toAppPath } from "../../src/lib/native/links";
-import { generateQuiz } from "../../src/lib/quiz/engine";
-import { decodeConfig } from "../../src/lib/quiz/url";
+import { generateQuiz } from "@sambungayat/quiz-engine/quiz/engine";
+import { decodeConfig } from "@sambungayat/quiz-engine/quiz/url";
 import { loadAll } from "./helpers";
 
 const Q = "?mode=sambung&scope=juz:30&n=5&d=mudah&seed=t1";
