@@ -24,7 +24,26 @@ const config: QuizConfig = {
 const { questions } = generateQuiz(config, await loader.load(config.scope));
 ```
 
-The data layout the loader expects is produced by `scripts/build-data.ts` in the repo root.
+## Node example
+
+From the repo root, using the Node version in [`.nvmrc`](../../.nvmrc):
+
+```sh
+npm ci
+npm run data:fetch -- --missing-only && npm run data:build
+node packages/quiz-engine/examples/node.mjs
+```
+
+The example reads the files from disk and prints five questions as JSON. Running it again with the same data and seed gives identical output.
+
+## Data format
+
+[`scripts/build-data.ts`](../../scripts/build-data.ts) writes the v1 files to `public/data/v1/`. The paths passed to the loader's JSON callback are relative to that directory:
+
+- `index.json`: array of surah metadata, including number, slug, Arabic and Latin names, revelation type, ayah count, juz membership and whether to show the Basmalah as a header.
+- `juz.json`: array of juz records with a juz number, inclusive `start` and `end` references (`{ s, a }` for surah and ayah numbers), and a list of surah numbers.
+- `surah/NNN.json`: one file per surah, named by its zero-padded number (for example, `surah/001.json`). Each file has `n`, `slug`, `nameLatin` and an `ayahs` array. Each ayah has its local and global numbers (`a`, `g`), `juz`, `page`, Arabic text (`ar`), normalized Arabic (`arNorm`), word tokens (`words`) and Indonesian translation (`id`).
+- `ambiguous.json`: array of global ayah numbers whose normalized Arabic text occurs more than once; the loader also reads this file when loading a quiz scope.
 
 ## Compatibility contract
 
