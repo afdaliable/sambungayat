@@ -1,0 +1,33 @@
+name: Publish quiz engine
+on:
+  push:
+    tags: ["quiz-engine-v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: Check tag matches package version
+        run: |
+          version=$(node -p 'require("./packages/quiz-engine/package.json").version')
+          if [[ "$GITHUB_REF_NAME" != "quiz-engine-v$version" ]]; then
+            echo "Expected tag quiz-engine-v$version, got $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run build --workspace @sambungayat/quiz-engine
+      - name: Remove workspace-only source exports
+        run: npm pkg delete --workspace @sambungayat/quiz-engine 'exports[./*]'
+      - run: npm publish --provenance --access public --workspace @sambungayat/quiz-engine
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
