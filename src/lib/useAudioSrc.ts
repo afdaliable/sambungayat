@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { parseAudioUrl } from "../config/reciters";
+import { parseAudioUrl } from "@sambungayat/quiz-engine/reciters";
 import { isNative } from "./native/platform";
 
 /**

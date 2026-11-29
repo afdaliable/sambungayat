@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { JuzMeta, SurahMeta } from "./quran/types";
+import type { JuzMeta, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import { PREFIXED_LANGS, type Lang } from "./i18n";
 
 /** Reads the built data at build time, so `npm run data:build` must run first. */

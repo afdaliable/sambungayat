@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { I18nProvider, useI18n } from "../../lib/i18n/react";
 import type { Dict, Lang } from "../../lib/i18n/core";
-import { browserLoader } from "../../lib/quran/loader";
-import type { JuzMeta, SurahMeta } from "../../lib/quran/types";
-import { generateQuiz } from "../../lib/quiz/engine";
-import { newSeed } from "../../lib/quiz/rng";
-import type { Quiz, QuizConfig } from "../../lib/quiz/types";
+import { browserLoader } from "@sambungayat/quiz-engine/quran/loader";
+import type { JuzMeta, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
+import { generateQuiz } from "@sambungayat/quiz-engine/quiz/engine";
+import { newSeed } from "@sambungayat/quiz-engine/quiz/rng";
+import type { Quiz, QuizConfig } from "@sambungayat/quiz-engine/quiz/types";
 import {
   DAILY_COUNT,
   dailySeed,
   formatCountdown,
   jakartaDate,
   msUntilNextDaily,
-} from "../../lib/quiz/daily";
-import { DEFAULT_CONFIG, decodeConfig, encodeConfig } from "../../lib/quiz/url";
+} from "@sambungayat/quiz-engine/quiz/daily";
+import { DEFAULT_CONFIG, decodeConfig, encodeConfig } from "@sambungayat/quiz-engine/quiz/url";
 import { playTone } from "../../lib/sound";
 import ReminderToggle from "./ReminderToggle";
 import { computeStreak } from "../../lib/streak";

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { audioUrl, DEFAULT_RECITER } from "../../src/config/reciters";
+import { audioUrl, DEFAULT_RECITER } from "@sambungayat/quiz-engine/reciters";
 import { AUDIO_CACHE } from "../../src/lib/audioCache";
 import { answerAll } from "./helpers";
 

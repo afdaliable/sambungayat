@@ -1,8 +1,8 @@
 import { isNative } from "./native/platform";
-import { audioUrl, type ReciterId } from "../config/reciters";
-import { scopeSurahs } from "./quran/scope";
-import type { JuzMeta, SurahMeta } from "./quran/types";
-import type { Scope } from "./quiz/types";
+import { audioUrl, type ReciterId } from "@sambungayat/quiz-engine/reciters";
+import { scopeSurahs } from "@sambungayat/quiz-engine/quran/scope";
+import type { JuzMeta, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
+import type { Scope } from "@sambungayat/quiz-engine/quiz/types";
 
 /** Cache name must match the runtimeCaching entry in astro.config.mjs. */
 export const AUDIO_CACHE = "sa-audio";

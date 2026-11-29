@@ -1,4 +1,4 @@
-import type { QuizConfig } from "../quiz/types";
+import type { QuizConfig } from "@sambungayat/quiz-engine/quiz/types";
 import { readJson, writeJson } from "./index";
 
 export type HistoryEntry = {

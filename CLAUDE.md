@@ -25,7 +25,7 @@ Astro 5.x (`@vite-pwa/astro` peer range), `@astrojs/react` 4.x, TypeScript ~6.0 
 - DATA VERSIONING: `/data/v1/*` is served `immutable` for a year. Bump the data path when shipping changed data at an existing URL; search all `data/v1` references (see the technical guide).
 
 ## Quiz engine
-- `src/lib/quiz/engine.ts` `generateQuiz(config, data)`: pure and deterministic. RNG key = `mode|scope|difficulty|seed` (count excluded, so a smaller quiz is a prefix of a larger one).
+- `packages/quiz-engine/src/quiz/engine.ts` `generateQuiz(config, data)`: pure and deterministic. RNG key = `mode|scope|difficulty|seed` (count excluded, so a smaller quiz is a prefix of a larger one).
 - The engine only sees `neededSurahs` (scope + 1 neighbour each side) via `getView`, so output is identical whether the caller loaded all 114 surahs or only those. Do not read `data.surahs` directly in generators.
 - Returns `{ questions, reduced }`; the pool can be 0 (for example lengkapi on surah 108). The UI handles empty and short quizzes.
 - Sambung drops a question when its ayah text is followed by different ayahs anywhere in the loaded data. Tebak-surah/audio drop ayahs listed in `ambiguous.json`.
@@ -77,3 +77,7 @@ Astro 5.x (`@vite-pwa/astro` peer range), `@astrojs/react` 4.x, TypeScript ~6.0 
 - Type: Sofia Sans Semi Condensed (UI, self-hosted, OFL) and Amiri Quran for ayah text, which is never restyled.
 - Signature elements: the paraf strip (`ParafStrip`) and the brown result stamp. Shared classes: `.wrap .title .sub .num .measure .band .sheet .rows .btn .btn-quiet .btn-band .field .pick .opt .lnk`.
 - Logo "Benang": see [BRAND.md](BRAND.md) and `docs/brand/benang/USE-GUIDE.md`. No Arabic text or scripture in the mark; never mirror the symbol in RTL.
+
+## Quiz engine package
+- The engine lives in `packages/quiz-engine` (npm workspace `@sambungayat/quiz-engine`, `private` until first publish). It holds `quiz/*`, `quran/{loader,normalize,scope,tokenize,types}` and `reciters.ts`. ESLint forbids any import outside the package's own files, so keep it free of app/UI/Node code. The app imports it as `@sambungayat/quiz-engine/<path>` (source TS, no build step yet).
+- The engine ships no Quran data; callers supply it through `createLoader(fetchJson)`. The CONTRACT above becomes a semver-major break once the package is published.

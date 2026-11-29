@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { LANGS, type Dict, type Lang } from "../../lib/i18n/core";
 import { I18nProvider, useI18n } from "../../lib/i18n/react";
-import { browserLoader } from "../../lib/quran/loader";
-import type { SurahMeta } from "../../lib/quran/types";
+import { browserLoader } from "@sambungayat/quiz-engine/quran/loader";
+import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import { getHistory, type HistoryEntry } from "../../lib/storage/history";
 import { getMastery, weakestSurahs, type WeakRow } from "../../lib/storage/mastery";
 import { modeText } from "./QuizSetup";

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../lib/i18n/react";
-import { RECITERS } from "../../config/reciters";
+import { RECITERS } from "@sambungayat/quiz-engine/reciters";
 import { clearAll } from "../../lib/storage";
 import {
   applySettings,

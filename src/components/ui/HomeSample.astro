@@ -3,13 +3,13 @@
 // Static HTML + a tiny vanilla script: Next cycles the modes, answering reveals right/wrong and the translation.
 import { readFileSync } from "node:fs";
 import { LANGS, t, type Lang } from "../../lib/i18n";
-import { createLoader } from "../../lib/quran/loader";
-import { generateQuiz } from "../../lib/quiz/engine";
-import { answerAyahRef } from "../../lib/quiz/answerRef";
-import type { OptionLabel, Question, QuizMode } from "../../lib/quiz/types";
+import { createLoader } from "@sambungayat/quiz-engine/quran/loader";
+import { generateQuiz } from "@sambungayat/quiz-engine/quiz/engine";
+import { answerAyahRef } from "@sambungayat/quiz-engine/quiz/answerRef";
+import type { OptionLabel, Question, QuizMode } from "@sambungayat/quiz-engine/quiz/types";
 import { trTexts } from "../../lib/translationFile";
 import { MODES } from "../../config/site";
-import { audioUrl, DEFAULT_RECITER } from "../../config/reciters";
+import { audioUrl, DEFAULT_RECITER } from "@sambungayat/quiz-engine/reciters";
 
 interface Props {
   lang: Lang;

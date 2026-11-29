@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useI18n } from "../../lib/i18n/react";
 import AudioDownload from "./AudioDownload";
 import { MODES } from "../../config/site";
-import type { JuzMeta, SurahMeta } from "../../lib/quran/types";
-import type { Difficulty, QuizConfig, QuizMode, Scope } from "../../lib/quiz/types";
+import type { JuzMeta, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
+import type { Difficulty, QuizConfig, QuizMode, Scope } from "@sambungayat/quiz-engine/quiz/types";
 
 export const MODE_INFO = Object.fromEntries(
   MODES.map((m) => [m.id, { title: m.title, desc: m.desc }]),

@@ -1,5 +1,5 @@
-import { decodeConfig, encodeConfig } from "../quiz/url";
-import type { QuizConfig } from "../quiz/types";
+import { decodeConfig, encodeConfig } from "@sambungayat/quiz-engine/quiz/url";
+import type { QuizConfig } from "@sambungayat/quiz-engine/quiz/types";
 import { getHistory } from "./history";
 import { getMastery } from "./mastery";
 import { getDaily } from "./daily";

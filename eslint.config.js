@@ -22,4 +22,18 @@ export default [
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
   { rules: { "@typescript-eslint/no-explicit-any": "error" } },
+  {
+    // The engine must stay free of app, UI and Node code so it can be published on its own.
+    files: ["packages/quiz-engine/src/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            { regex: "^(?!\\.{1,2}/)", message: "The engine may only import its own files." },
+          ],
+        },
+      ],
+    },
+  },
 ];

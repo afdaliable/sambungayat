@@ -1,11 +1,11 @@
 import { useLayoutEffect, useState, type Ref } from "react";
 import { useI18n } from "../../lib/i18n/react";
-import { audioUrl } from "../../config/reciters";
-import type { SurahMeta } from "../../lib/quran/types";
-import type { Question } from "../../lib/quiz/types";
+import { audioUrl } from "@sambungayat/quiz-engine/reciters";
+import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
+import type { Question } from "@sambungayat/quiz-engine/quiz/types";
 import type { Settings } from "../../lib/storage/settings";
 import AnswerTranslation from "./AnswerTranslation";
-import { answerAyahRef } from "../../lib/quiz/answerRef";
+import { answerAyahRef } from "@sambungayat/quiz-engine/quiz/answerRef";
 import AnswerAudio from "./AnswerAudio";
 import AudioPlayer from "./AudioPlayer";
 import AyahText from "./AyahText";

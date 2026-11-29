@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { BOM, normalizeArabic } from "../../src/lib/quran/normalize";
-import { HAS_LETTER, tokenize } from "../../src/lib/quran/tokenize";
+import { BOM, normalizeArabic } from "@sambungayat/quiz-engine/quran/normalize";
+import { HAS_LETTER, tokenize } from "@sambungayat/quiz-engine/quran/tokenize";
 import { loadAll } from "./helpers";
 
 const ch = (...c: number[]) => String.fromCharCode(...c);

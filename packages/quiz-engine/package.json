@@ -1,0 +1,13 @@
+{
+  "name": "@sambungayat/quiz-engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deterministic, seed-based Quran quiz engine. Data-agnostic: you supply the Quran data through a loader.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  }
+}

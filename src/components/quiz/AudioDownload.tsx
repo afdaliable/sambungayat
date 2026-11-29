@@ -1,6 +1,6 @@
 import { useI18n } from "../../lib/i18n/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RECITERS } from "../../config/reciters";
+import { RECITERS } from "@sambungayat/quiz-engine/reciters";
 import {
   downloadAudio,
   getAudioStore,
@@ -8,8 +8,8 @@ import {
   type DownloadResult,
   type Ref,
 } from "../../lib/audioCache";
-import type { JuzMeta, SurahMeta } from "../../lib/quran/types";
-import type { Scope } from "../../lib/quiz/types";
+import type { JuzMeta, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
+import type { Scope } from "@sambungayat/quiz-engine/quiz/types";
 import { isNative } from "../../lib/native/platform";
 import { useSettings } from "../../lib/storage/settings";
 

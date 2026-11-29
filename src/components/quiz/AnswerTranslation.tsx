@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "../../lib/i18n/react";
-import { answerAyahRef } from "../../lib/quiz/answerRef";
-import type { Question } from "../../lib/quiz/types";
+import { answerAyahRef } from "@sambungayat/quiz-engine/quiz/answerRef";
+import type { Question } from "@sambungayat/quiz-engine/quiz/types";
 import { translationOf } from "../../lib/quran/translation";
 
 /** Translation of the answer ayah in the page language; Indonesian comes with the question itself. */

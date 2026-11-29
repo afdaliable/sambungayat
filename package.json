@@ -2,6 +2,9 @@
   "name": "sambung-ayat",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "type": "module",
   "engines": {
     "node": ">=26.13.0"

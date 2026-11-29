@@ -1,0 +1,31 @@
+# @sambungayat/quiz-engine
+
+Deterministic, seed-based Quran quiz engine used by [Sambung Ayat](https://sambungayat.com). Same config + same seed = same questions on every device, which is what makes shared teacher and daily links work without a backend.
+
+- 6 modes: `sambung`, `sebelum`, `lengkapi`, `tebak-surah`, `tebak-juz`, `tebak-audio`
+- Scope by juz, surah, surah range or ayah range; 2 difficulty levels
+- Repeated ayahs are filtered out so every question has one correct answer
+- Pure TypeScript, no DOM, no Node APIs, no dependencies
+- The package ships **no Quran text**. You supply the data (see [NOTICE](../../NOTICE.md) for the terms of the Tanzil text)
+
+Status: internal workspace package, not published yet.
+
+```ts
+import { createLoader, generateQuiz, type QuizConfig } from "@sambungayat/quiz-engine";
+
+const loader = createLoader(async (path) => (await fetch(`/data/v1/${path}`)).json());
+const config: QuizConfig = {
+  mode: "sambung",
+  scope: { kind: "juz", juz: [30] },
+  count: 10,
+  difficulty: "mudah",
+  seed: "kelas-5a",
+};
+const { questions } = generateQuiz(config, await loader.load(config.scope));
+```
+
+The data layout the loader expects is produced by `scripts/build-data.ts` in the repo root.
+
+## Compatibility contract
+
+The RNG key (`mode|scope|difficulty|seed`), generator logic, tier order and `neededSurahs` define every shared link. Changing any of them is a breaking change (new salt or major version). `tests/unit/scope-pins.test.ts` pins the output.

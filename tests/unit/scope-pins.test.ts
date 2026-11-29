@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { generateQuiz } from "../../src/lib/quiz/engine";
-import { decodeConfig, encodeConfig, parseScope } from "../../src/lib/quiz/url";
+import { generateQuiz } from "@sambungayat/quiz-engine/quiz/engine";
+import { decodeConfig, encodeConfig, parseScope } from "@sambungayat/quiz-engine/quiz/url";
 import { diskLoader } from "./helpers";
-import type { QuizMode } from "../../src/lib/quiz/types";
+import type { QuizMode } from "@sambungayat/quiz-engine/quiz/types";
 
 // Shared links depend on these ids (see CONTRACT in CLAUDE.md). Values recorded before the "ayat" scope kind existed.
 const PINS: Record<string, string> = {

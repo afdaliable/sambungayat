@@ -1,8 +1,8 @@
 import { createRoot } from "react-dom/client";
 import QuizSetup from "../components/quiz/QuizSetup";
 import { I18nProvider } from "./i18n/react";
-import { DEFAULT_CONFIG, encodeConfig } from "./quiz/url";
-import { browserLoader } from "./quran/loader";
+import { DEFAULT_CONFIG, encodeConfig } from "@sambungayat/quiz-engine/quiz/url";
+import { browserLoader } from "@sambungayat/quiz-engine/quran/loader";
 import type { Dict, Lang } from "./i18n/core";
 import { localePath } from "./i18n/core";
 

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { createLoader, type QuranData } from "../../src/lib/quran/loader";
-import type { Scope } from "../../src/lib/quiz/types";
+import { createLoader, type QuranData } from "@sambungayat/quiz-engine/quran/loader";
+import type { Scope } from "@sambungayat/quiz-engine/quiz/types";
 
 // Reads the real built data (public/data/v1), exercising the real loader.
 export const diskLoader = createLoader(async (path) =>
