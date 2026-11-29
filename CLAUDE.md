@@ -30,7 +30,7 @@ Astro 5.x (`@vite-pwa/astro` peer range), `@astrojs/react` 4.x, TypeScript ~6.0 
 - Returns `{ questions, reduced }`; the pool can be 0 (for example lengkapi on surah 108). The UI handles empty and short quizzes.
 - Sambung drops a question when its ayah text is followed by different ayahs anywhere in the loaded data. Tebak-surah/audio drop ayahs listed in `ambiguous.json`.
 - Audio URL in a question uses `DEFAULT_RECITER`; the UI rebuilds it with `audioUrl(userReciter, s, a)` from `source`.
-- CONTRACT: generator logic, tier order, `neededSurahs`, the RNG key format and `dailySeed` define shared links (daily, teacher). Changing any of them changes every existing link; treat it as a versioned break (new salt/`v2`). Scope keys (`juz:`, `surah:`, `range:`, `ayat:`), mode ids and slugs are pinned by `tests/unit/scope-pins.test.ts`.
+- CONTRACT: generator logic, tier order, `neededSurahs`, the RNG key format and `dailySeed` define shared links (daily, teacher). Changing any of them changes every existing link; treat it as a versioned break (new salt/`v2`). Scope keys (`juz:`, `surah:`, `range:`, `ayat:`), mode ids and slugs are pinned by `packages/quiz-engine/tests/scope-pins.test.ts`.
 - Modes: `sambung`, `tebak-surah`, `lengkapi`, `tebak-audio`, `tebak-juz`, `sebelum`. Scope kinds: juz (one or many), surah (one or many), range, `ayat:S:A-B` (inclusive ayah range in one surah; Sambung prompts the last ayah of the range so its answer can be one past the range, Sebelum the reverse).
 
 ## Quiz UI

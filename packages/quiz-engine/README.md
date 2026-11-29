@@ -32,4 +32,4 @@ The data layout the loader expects is produced by `scripts/build-data.ts` in the
 
 The RNG key (`mode|scope|difficulty|seed`), generator logic, tier order and `neededSurahs` define every shared link. Changing any of them is a breaking change (new salt or major version).
 
-[`tests/unit/scope-pins.test.ts`](../../tests/unit/scope-pins.test.ts) pins the first five question IDs for all six modes using fixed configs and a fixed seed. Updating an output pin is a breaking change: version the change, and treat it as semver-major once the package is published.
+[`tests/scope-pins.test.ts`](tests/scope-pins.test.ts) pins the first five question IDs for all six modes using fixed configs and a fixed seed. Updating an output pin is a breaking change: version the change, and treat it as semver-major once the package is published.

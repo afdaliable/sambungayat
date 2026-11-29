@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { generateQuiz } from "@sambungayat/quiz-engine/quiz/engine";
-import { decodeConfig, encodeConfig, parseScope } from "@sambungayat/quiz-engine/quiz/url";
+import { generateQuiz } from "../src/quiz/engine";
+import { decodeConfig, encodeConfig, parseScope } from "../src/quiz/url";
 import { diskLoader } from "./helpers";
-import type { QuizMode } from "@sambungayat/quiz-engine/quiz/types";
+import type { QuizMode } from "../src/quiz/types";
 
 // Shared links depend on these IDs; updating a pin is a breaking change.
 const PINS: Record<string, string> = {
