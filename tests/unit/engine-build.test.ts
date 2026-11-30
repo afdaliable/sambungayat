@@ -19,4 +19,14 @@ test("the engine build exposes an ESM entry point and declarations", () => {
     ],
     { cwd },
   );
+
+  const pack = execSync("npm pack --dry-run --json --workspace @sambungayat/quiz-engine", { cwd });
+  const [archive] = JSON.parse(pack.toString()) as { files: { path: string }[] }[];
+  expect(archive?.files.map(({ path }) => path).sort()).toEqual([
+    "LICENSE",
+    "README.md",
+    "dist/index.d.ts",
+    "dist/index.js",
+    "package.json",
+  ]);
 }, 30_000);

@@ -1,11 +1,18 @@
 {
   "name": "@sambungayat/quiz-engine",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Deterministic, seed-based Quran quiz engine. Data-agnostic: you supply the Quran data through a loader.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afdaliable/sambungayat.git",
+    "directory": "packages/quiz-engine"
+  },
   "type": "module",
   "sideEffects": false,
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts --clean",
     "test": "vitest run"
@@ -18,12 +25,7 @@
     "./*": "./src/*.ts"
   },
   "publishConfig": {
-    "exports": {
-      ".": {
-        "types": "./dist/index.d.ts",
-        "import": "./dist/index.js"
-      }
-    }
+    "access": "public"
   },
   "devDependencies": {
     "tsup": "^9.0.0"

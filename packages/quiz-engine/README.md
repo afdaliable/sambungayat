@@ -6,9 +6,9 @@ Deterministic, seed-based Quran quiz engine used by [Sambung Ayat](https://sambu
 - Scope by juz, surah, surah range or ayah range; 2 difficulty levels
 - Repeated ayahs are filtered out so every question has one correct answer
 - Pure TypeScript, no DOM, no Node APIs, no dependencies
-- The package ships **no Quran text**. You supply the data (see [NOTICE](../../NOTICE.md) for the terms of the Tanzil text)
+- The package ships **no Quran text**. You supply the data (see [NOTICE](https://github.com/afdaliable/sambungayat/blob/main/NOTICE.md) for the terms of the Tanzil text)
 
-Status: internal workspace package, not published yet.
+After the first release, install with `npm install @sambungayat/quiz-engine`.
 
 ```ts
 import { createLoader, generateQuiz, type QuizConfig } from "@sambungayat/quiz-engine";

@@ -48,6 +48,19 @@ npm run test:e2e        # for UI changes
 - Describe what and why. Add a screenshot for visible changes (at 360 px wide, light and dark).
 - A maintainer reviews every pull request. For translations, a second native speaker may be asked to confirm.
 
+## Release the quiz engine to npm
+
+1. Before the first release, create the `sambungayat` npm organization. In GitHub, add an Actions secret named `NPM_TOKEN` with a granular npm access token that can publish to the `@sambungayat` scope and has **Bypass 2FA** enabled for CI. Do not commit the token.
+2. For subsequent releases, bump the workspace version from the repo root (for example, `npm version patch --no-git-tag-version --workspace @sambungayat/quiz-engine`) and merge the package and lockfile changes into `main`. The first release uses the version already set in `packages/quiz-engine/package.json`.
+3. Check out the release commit on `main` after the workflow has merged. Tag it with the exact package version and push the tag (example for `0.1.0`):
+
+   ```sh
+   git tag quiz-engine-v0.1.0
+   git push origin quiz-engine-v0.1.0
+   ```
+
+4. Check the **Publish quiz engine** workflow in GitHub Actions, then verify the version and provenance on [npm](https://www.npmjs.com/package/@sambungayat/quiz-engine).
+
 ## Questions
 
 Open an issue, or write to halo@sambungayat.com.
