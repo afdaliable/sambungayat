@@ -97,7 +97,7 @@ Example: [`/kuis?mode=sambung&scope=juz:30&n=10&d=mudah&seed=contoh`](https://sa
 
 - **Daily:** `sambung`, Juz 30, 10 questions, `mudah`. The seed is `YYYY-MM-DD-harian-v1` in `Asia/Jakarta`. The first finish on that device supplies the official score for the date; later finishes increment the attempt count.
 - **Teacher:** the QR encodes a seeded `/kuis` URL, not a server-side class. A student can choose to share a tag such as `SA«Name»8/10#example`. The code is the first 12 characters of the seed. [`parseRecap`](../src/lib/recap.ts) keeps the best percentage per case-insensitive name and code from pasted text. This is not an authenticated gradebook.
-- **Compatibility:** generator logic, candidate and tier order, scope keys, mode IDs, `neededSurahs`, the RNG key, and `dailySeed` define existing links. Discuss a versioned change first. Keep the quiz/daily early-fetch scripts aligned with `neededSurahs`. [Scope](../tests/unit/scope-pins.test.ts), [URL/RNG](../tests/unit/rng-url.test.ts), and [daily](../tests/unit/daily.test.ts) tests pin parts of the contract.
+- **Compatibility:** generator logic, candidate and tier order, scope keys, mode IDs, `neededSurahs`, the RNG key, and `dailySeed` define existing links. Discuss a versioned change first. Keep the quiz/daily early-fetch scripts aligned with `neededSurahs`. [Scope](../packages/quiz-engine/tests/scope-pins.test.ts), [URL/RNG](../packages/quiz-engine/tests/rng-url.test.ts), and [daily](../packages/quiz-engine/tests/daily.test.ts) tests pin parts of the contract.
 
 ## 5. State, localization, and offline
 

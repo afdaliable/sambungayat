@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { createLoader, type QuranData } from "@sambungayat/quiz-engine/quran/loader";
-import { normalizeArabic } from "@sambungayat/quiz-engine/quran/normalize";
-import { HAS_LETTER } from "@sambungayat/quiz-engine/quran/tokenize";
-import type { Ayah } from "@sambungayat/quiz-engine/quran/types";
-import { generateQuiz } from "@sambungayat/quiz-engine/quiz/engine";
-import type { Difficulty, Question, QuizConfig, QuizMode, Scope } from "@sambungayat/quiz-engine/quiz/types";
+import { createLoader, type QuranData } from "../src/quran/loader";
+import { normalizeArabic } from "../src/quran/normalize";
+import { HAS_LETTER } from "../src/quran/tokenize";
+import type { Ayah } from "../src/quran/types";
+import { generateQuiz } from "../src/quiz/engine";
+import type { Difficulty, Question, QuizConfig, QuizMode, Scope } from "../src/quiz/types";
 import { diskLoader, loadAll } from "./helpers";
 
 const SEEDS = 300;
@@ -181,7 +181,9 @@ describe("engine", () => {
         throw new Error("boom");
       }
       return JSON.parse(
-        await (await import("node:fs/promises")).readFile(`public/data/v1/${p}`, "utf8"),
+        await (
+          await import("node:fs/promises")
+        ).readFile(new URL(`../../../public/data/v1/${p}`, import.meta.url), "utf8"),
       );
     });
     await expect(loader.load(SCOPES["juz 30"]!)).rejects.toThrow("boom");
