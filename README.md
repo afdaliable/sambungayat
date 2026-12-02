@@ -1,5 +1,7 @@
 # Sambung Ayat
 
+[![npm](https://img.shields.io/npm/v/@sambungayat/quiz-engine?label=%40sambungayat%2Fquiz-engine)](https://www.npmjs.com/package/@sambungayat/quiz-engine) [![Lisensi: MIT](https://img.shields.io/badge/lisensi-MIT-green.svg)](LICENSE) [![PR welcome](https://img.shields.io/badge/PR-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
 Kuis hafalan Al-Qur'an gratis tanpa login: Sambung Ayat, Ayat Sebelumnya, Lengkapi Ayat, Tebak Surah, Tebak Juz, dan Tebak Ayat dari Audio. Situs: <https://sambungayat.com>
 
 Dokumentasi teknis: [Bahasa Indonesia](docs/developer-guide.id.md) · [English](docs/developer-guide.md).
@@ -37,6 +39,18 @@ Data Al-Qur'an disajikan sebagai JSON statis, dan logika serta riwayat kuis teta
 - **Normalisasi hanya untuk perbandingan.** Teks yang ditampilkan tidak pernah diubah.
 - **Jalur data berversi** (`/data/v1/`, immutable 1 tahun). Perubahan keluaran data wajib naik ke `v2` (daftar tempat di `CLAUDE.md`).
 - CSP ketat; hash skrip inline diisi otomatis oleh `scripts/postbuild.ts`, yang juga menjaga budget JS `/kuis` (120 KB gzip).
+
+## Pakai engine kuisnya di proyekmu
+
+Mesin soal (deterministik, berbasis seed, 6 mode) dirilis sebagai paket npm [`@sambungayat/quiz-engine`](https://www.npmjs.com/package/@sambungayat/quiz-engine). Seed yang sama menghasilkan soal yang sama di semua perangkat. Paket ini tidak membawa data Al-Qur'an; kamu menyediakannya lewat `createLoader`. Contoh Node: [packages/quiz-engine/examples/node.mjs](packages/quiz-engine/examples/node.mjs), dokumentasi: [packages/quiz-engine/README.md](packages/quiz-engine/README.md).
+
+```bash
+npm install @sambungayat/quiz-engine
+```
+
+## Ikut berkontribusi
+
+Pemula sangat diterima. Cara termudah: [review terjemahan antarmuka](https://github.com/afdaliable/sambungayat/issues?q=is%3Aopen+label%3A%22good+first+issue%22) dalam bahasa ibumu (sekitar 30 menit, tanpa Git juga bisa, cukup komentar di issue). Panduan lengkap di [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Menjalankan di lokal
 
