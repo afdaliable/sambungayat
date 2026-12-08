@@ -1,116 +1,110 @@
 # Sambung Ayat
 
-[![npm](https://img.shields.io/npm/v/@sambungayat/quiz-engine?label=%40sambungayat%2Fquiz-engine)](https://www.npmjs.com/package/@sambungayat/quiz-engine) [![Lisensi: MIT](https://img.shields.io/badge/lisensi-MIT-green.svg)](LICENSE) [![PR welcome](https://img.shields.io/badge/PR-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![npm](https://img.shields.io/npm/v/@sambungayat/quiz-engine?label=%40sambungayat%2Fquiz-engine)](https://www.npmjs.com/package/@sambungayat/quiz-engine) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Kuis hafalan Al-Qur'an gratis tanpa login: Sambung Ayat, Ayat Sebelumnya, Lengkapi Ayat, Tebak Surah, Tebak Juz, dan Tebak Ayat dari Audio. Situs: <https://sambungayat.com>
+A free Quran memorization quiz with no login: Continue the Ayah, Previous Ayah, Complete the Ayah, Guess the Surah, Guess the Juz, and Guess the Ayah from Audio. Site: <https://sambungayat.com>
 
-Dokumentasi teknis: [Bahasa Indonesia](docs/developer-guide.id.md) · [English](docs/developer-guide.md).
+Bahasa Indonesia: [README.id.md](README.id.md). Technical docs: [English](docs/developer-guide.md) · [Bahasa Indonesia](docs/developer-guide.id.md).
 
-<!-- TODO: tambahkan 3-4 screenshot (beranda, soal, hasil, mode guru) di docs/screenshots -->
+<!-- TODO: add 3-4 screenshots (home, question, result, teacher mode) in docs/screenshots -->
 
-## Fitur
+## Features
 
-- 6 mode kuis, cakupan per juz / surah / rentang surah / rentang ayat, 2 tingkat kesulitan, 12 bahasa antarmuka (termasuk Arab dan Urdu).
-- Tantangan Harian: 10 soal yang sama untuk semua orang (hari Jakarta), skor resmi = percobaan pertama.
-- Mode Guru: tautan + QR yang menghasilkan soal identik di semua perangkat.
-- Riwayat dan penguasaan per surah, disimpan di perangkat (localStorage).
-- 114 halaman surah statis untuk SEO, PWA offline (Juz 30), APK Android (Capacitor).
+- 6 quiz modes, scope by juz / surah / surah range / ayah range, 2 difficulty levels, 12 interface languages (including Arabic and Urdu).
+- Daily Challenge: the same 10 questions for everyone (Jakarta day); the official score is the first attempt.
+- Teacher Mode: a link and QR code that produce identical questions on every device.
+- History and per-surah mastery, stored on the device (localStorage).
+- 114 static surah pages for SEO, offline PWA (Juz 30), Android APK (Capacitor).
 
-## Arsitektur
+## Architecture
 
 ```mermaid
 flowchart LR
   A[data/raw<br/>api.alquran.cloud] --> B[scripts/build-data.ts]
-  B --> C[Build Astro dan JSON per surah]
+  B --> C[Astro build and per-surah JSON]
   C --> D[Cloudflare Pages / PWA]
-  C --> G[Aplikasi Android / Capacitor]
-  D --> E[Engine kuis deterministik]
+  C --> G[Android app / Capacitor]
+  D --> E[Deterministic quiz engine]
   G --> E
   E --> F[(localStorage)]
 ```
 
-Data Al-Qur'an disajikan sebagai JSON statis, dan logika serta riwayat kuis tetap di perangkat. API Cloudflare hanya dipakai untuk penghitung penyelesaian kuis yang opsional di web, bukan untuk menjalankan kuis.
+Quran data is served as static JSON, and quiz logic and history stay on the device. A Cloudflare API is used only for the optional quiz-completion counter on the web, never to run a quiz.
 
-## Keputusan utama
+## Key decisions
 
-- **Kuis deterministik berbasis seed.** Kunci RNG = `mode|cakupan|kesulitan|seed`; jumlah soal tidak ikut, jadi kuis 5 soal adalah awalan kuis 10 soal. Ini yang membuat tautan harian dan tautan guru identik di semua perangkat. Mengubah generator, urutan tier, `neededSurahs`, format kunci, atau `dailySeed` memutus tautan lama (lihat `CLAUDE.md`).
-- **Ayat berulang.** Soal Sambung dibuang jika teks ayat diikuti ayat berbeda dalam data yang dipakai generator; Tebak Surah/Audio mengecualikan ayat berulang yang tercantum di `ambiguous.json`.
-- **Basmalah** dipisahkan dari ayat 1 dengan mencocokkan 4 kata pertama yang dinormalisasi.
-- **Normalisasi hanya untuk perbandingan.** Teks yang ditampilkan tidak pernah diubah.
-- **Jalur data berversi** (`/data/v1/`, immutable 1 tahun). Perubahan keluaran data wajib naik ke `v2` (daftar tempat di `CLAUDE.md`).
-- CSP ketat; hash skrip inline diisi otomatis oleh `scripts/postbuild.ts`, yang juga menjaga budget JS `/kuis` (120 KB gzip).
+- **Seed-based deterministic quizzes.** RNG key = `mode|scope|difficulty|seed`; the question count is not part of it, so a 5-question quiz is a prefix of a 10-question quiz. This is what makes daily and teacher links identical on every device. Changing the generator, tier order, `neededSurahs`, the key format, or `dailySeed` breaks existing links (see `CLAUDE.md`).
+- **Repeated ayahs.** A Continue question is dropped when the ayah text is followed by different ayahs in the data the generator uses; Guess the Surah/Audio exclude repeated ayahs listed in `ambiguous.json`.
+- **Basmalah** is split from ayah 1 by matching the first 4 normalized words.
+- **Normalization is for comparison only.** Displayed text is never altered.
+- **Versioned data path** (`/data/v1/`, immutable for 1 year). Any change to the data output must bump to `v2` (the places to update are listed in `CLAUDE.md`).
+- Strict CSP; inline script hashes are filled in automatically by `scripts/postbuild.ts`, which also enforces the `/kuis` JS budget (120 KB gzip).
 
-## Pakai engine kuisnya di proyekmu
+## Use the quiz engine in your project
 
-Mesin soal (deterministik, berbasis seed, 6 mode) dirilis sebagai paket npm [`@sambungayat/quiz-engine`](https://www.npmjs.com/package/@sambungayat/quiz-engine). Seed yang sama menghasilkan soal yang sama di semua perangkat. Paket ini tidak membawa data Al-Qur'an; kamu menyediakannya lewat `createLoader`. Contoh Node: [packages/quiz-engine/examples/node.mjs](packages/quiz-engine/examples/node.mjs), dokumentasi: [packages/quiz-engine/README.md](packages/quiz-engine/README.md).
+The question engine (deterministic, seed-based, 6 modes) is published as the npm package [`@sambungayat/quiz-engine`](https://www.npmjs.com/package/@sambungayat/quiz-engine). The same seed produces the same questions on every device. The package ships no Quran data; you supply it through `createLoader`. Node example: [packages/quiz-engine/examples/node.mjs](packages/quiz-engine/examples/node.mjs), docs: [packages/quiz-engine/README.md](packages/quiz-engine/README.md).
 
 ```bash
 npm install @sambungayat/quiz-engine
 ```
 
-## Ikut berkontribusi
+## Contributing
 
-Pemula sangat diterima. Cara termudah: [review terjemahan antarmuka](https://github.com/afdaliable/sambungayat/issues?q=is%3Aopen+label%3A%22good+first+issue%22) dalam bahasa ibumu (sekitar 30 menit, tanpa Git juga bisa, cukup komentar di issue). Panduan lengkap di [CONTRIBUTING.md](CONTRIBUTING.md).
+Beginners are very welcome. The easiest way in is to [review an interface translation](https://github.com/afdaliable/sambungayat/issues?q=is%3Aopen+label%3A%22good+first+issue%22) in your native language (about 30 minutes; no Git needed, a comment on the issue is enough). Full guide in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Menjalankan di lokal
+## Run locally
 
-Butuh Node 26.13.0 (`.nvmrc`; dengan nvm cukup `nvm use`).
+Requires Node 26.13.0 (`.nvmrc`; with nvm just run `nvm use`).
 
 ```bash
 npm ci
-npm run data:fetch -- --missing-only   # unduh terjemahan Al-Qur'an (tidak disimpan di repo)
-npm run data:build                     # bangun data ke public/data/v1
+npm run data:fetch -- --missing-only   # download Quran translations (not stored in the repo)
+npm run data:build                     # build data into public/data/v1
 npm run dev                            # http://localhost:4321
 ```
 
-Data hasil build ada di `public/data/v1` (tidak di-commit). Kalau halaman kuis kosong, biasanya dua langkah data di atas belum dijalankan.
+Built data lives in `public/data/v1` (not committed). If the quiz page is empty, the two data steps above usually have not been run.
 
-Build produksi dan pratinjau lokal:
+Production build and local preview:
 
 ```bash
-npm run build      # data:build + astro build + postbuild (CSP, budget JS)
+npm run build      # data:build + astro build + postbuild (CSP, JS budget)
 npm run preview    # http://localhost:4321
 ```
 
-| Perintah                     | Fungsi                                      |
-| ---------------------------- | ------------------------------------------- |
-| `npm run lint` / `typecheck` | ESLint / `astro check`                      |
-| `npm test`                   | data:build, data:verify, Vitest             |
-| `npm run test:e2e`           | Playwright (Chromium, Pixel 5 + desktop)    |
-| `npm run data:fetch`         | Unduh ulang semua data mentah ke `data/raw` |
-| `npm run data:verify-audio`  | Cek URL audio tiap qari                     |
-| `npm run android:apk`        | APK debug (butuh JDK 21 dan Android SDK)    |
+| Command                      | Purpose                                      |
+| ---------------------------- | -------------------------------------------- |
+| `npm run lint` / `typecheck` | ESLint / `astro check`                       |
+| `npm test`                   | data:build, data:verify, Vitest              |
+| `npm run test:e2e`           | Playwright (Chromium, Pixel 5 + desktop)     |
+| `npm run data:fetch`         | Re-download all raw data into `data/raw`     |
+| `npm run data:verify-audio`  | Check each reciter's audio URLs              |
+| `npm run android:apk`        | Debug APK (needs JDK 21 and the Android SDK) |
 
-Untuk Playwright, pasang browser sekali: `npx playwright install chromium`.
+For Playwright, install the browser once: `npx playwright install chromium`.
 
-## Pengujian dan CI
+## Testing and CI
 
-Unit test (Vitest) memakai data hasil build sungguhan, termasuk uji properti generator dengan banyak seed. E2E (Playwright) mencakup alur beranda ke hasil, tautan guru dan harian di dua konteks, offline, dan halaman surah. GitHub Actions (`.github/workflows/ci.yml`) menjalankan semuanya pada PR dan push ke `main`.
+Unit tests (Vitest) run against real built data, including property tests of the generator across many seeds. E2E tests (Playwright) cover the home-to-result flow, teacher and daily links in two contexts, offline use, and surah pages. GitHub Actions (`.github/workflows/ci.yml`) runs everything on PRs and pushes to `main`.
 
-## Statistik
+## Stats
 
-Tidak ada akun. Penghitung opsional menerima ID mode, menyimpan total per tanggal UTC, dan memakai hash IP harian untuk mencegah penyalahgunaan. Analitik web juga opsional. Rinciannya ada di [kebijakan privasi](https://sambungayat.com/privasi).
+There are no accounts. The optional counter receives a mode ID, stores totals per UTC date, and uses a daily IP hash to prevent abuse. Web analytics are also optional. Details are in the [privacy policy](https://sambungayat.com/en/privasi).
 
-## Terjemahan antarmuka
+## Interface translations
 
-Teks antarmuka diterjemahkan lewat [Hosted Weblate](https://hosted.weblate.org/projects/sambung-ayat/) (proyek perangkat lunak bebas, hosting Libre). Terjemahan masuk ke repo sebagai pull request. Panduan: [docs/weblate-setup.md](docs/weblate-setup.md).
+Interface text is translated through [Hosted Weblate](https://hosted.weblate.org/projects/sambung-ayat/) (a free software project on Libre hosting). Translations come into the repo as pull requests. Guide: [docs/weblate-setup.md](docs/weblate-setup.md).
 
-[![Status terjemahan](https://hosted.weblate.org/widget/sambung-ayat/svg-badge.svg)](https://hosted.weblate.org/engage/sambung-ayat/)
-
-## Terjemahan antarmuka
-
-Teks antarmuka diterjemahkan lewat [Hosted Weblate](https://hosted.weblate.org/projects/sambung-ayat/) (proyek perangkat lunak bebas, hosting Libre). Terjemahan masuk ke repo sebagai pull request. Panduan: [docs/weblate-setup.md](docs/weblate-setup.md).
-
-[![Status terjemahan](https://hosted.weblate.org/widget/sambung-ayat/svg-badge.svg)](https://hosted.weblate.org/engage/sambung-ayat/)
+[![Translation status](https://hosted.weblate.org/widget/sambung-ayat/svg-badge.svg)](https://hosted.weblate.org/engage/sambung-ayat/)
 
 ## Roadmap
 
-Arti nama surah, qari tambahan, tinjauan terjemahan oleh penutur asli, mode kelas dengan papan skor lokal. Ide dan tugas awal: [docs/good-first-issues.md](docs/good-first-issues.md).
+Surah name meanings, more reciters, native-speaker review of translations, class mode with a local leaderboard. Ideas and starter tasks: [docs/good-first-issues.md](docs/good-first-issues.md).
 
-## Atribusi dan lisensi
+## Attribution and license
 
-- Kode: MIT, lihat [LICENSE](LICENSE). Kredit dan syarat data (teks, terjemahan, audio, font): [NOTICE.md](NOTICE.md). Nama dan logo: [BRAND.md](BRAND.md). Berkontribusi: [CONTRIBUTING.md](CONTRIBUTING.md).
-- Teks Al-Qur'an: [Tanzil Project](https://tanzil.net) (edisi Uthmani), lewat [AlQuran.cloud](https://alquran.cloud) API. Syarat Tanzil: teks tidak boleh diubah dan atribusi serta tautan ke tanzil.net harus menyertai redistribusi. Data turunan hanya memisahkan Basmalah dan menghapus BOM. Teks lengkap pemberitahuan hak cipta Tanzil ada di [NOTICE.md](NOTICE.md).
-- Terjemahan: edisi AlQuran.cloud/Tanzil, diunduh saat build dan tidak disimpan di repo ini; daftar edisi dan syaratnya di [NOTICE.md](NOTICE.md).
-- Audio: [EveryAyah](https://everyayah.com), dimuat dari sumbernya; di aplikasi Android pengguna boleh menyimpannya untuk dipakai offline.
-- Bukan pengganti talaqqi dengan guru.
+- Code: MIT, see [LICENSE](LICENSE). Credits and terms for data (text, translations, audio, fonts): [NOTICE.md](NOTICE.md). Name and logo: [BRAND.md](BRAND.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Quran text: [Tanzil Project](https://tanzil.net) (Uthmani edition), via the [AlQuran.cloud](https://alquran.cloud) API. Tanzil's terms: the text must not be altered, and attribution with a link to tanzil.net must accompany any redistribution. The derived data only splits the Basmalah and removes the BOM. The full Tanzil copyright notice is in [NOTICE.md](NOTICE.md).
+- Translations: AlQuran.cloud/Tanzil editions, downloaded at build time and not stored in this repo; the list of editions and their terms is in [NOTICE.md](NOTICE.md).
+- Audio: [EveryAyah](https://everyayah.com), loaded from its source; in the Android app users may save it for offline use.
+- Not a replacement for talaqqi with a teacher.
