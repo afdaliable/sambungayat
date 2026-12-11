@@ -15,5 +15,7 @@
   "unset": "Aún no se ha configurado la dirección de contacto. El propietario del sitio debe rellenar {code1} en {code2}.",
   "repo": "Los desarrolladores también pueden informar a través del {repo}.",
   "repo.link": "repositorio",
-  "mail.from": "De: {name}"
+  "mail.from": "De: {name}",
+  "suggest": "¿Tienes una idea de función? Usa el formulario de arriba o, si tienes cuenta de GitHub, propónla y vota en el {suggest}.",
+  "suggest.link": "formulario de sugerencias"
 }

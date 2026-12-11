@@ -11,6 +11,7 @@ const links: [string, string][] = [
   ["/panduan", "footer.guide"],
   ["/privasi", "footer.privacy"],
   ["/kontak", "footer.contact"],
+  ["/kontak#usulan", "footer.suggest"],
 ];
 ---
 
@@ -25,6 +26,11 @@ const links: [string, string][] = [
           </li>
         ))
       }
+      {lang === DEFAULT_LANG && (
+        <li>
+          <a class="inline-flex min-h-11 items-center px-2 text-ink underline hover:text-accent" href="/soal-sambung-ayat">Soal sambung ayat</a>
+        </li>
+      )}
       <li>
         <a class="inline-flex min-h-11 items-center px-2 text-ink underline hover:text-accent" href="/blog">{t(dict, "common.footer.blog")}</a>
       </li>

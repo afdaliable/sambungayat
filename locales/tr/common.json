@@ -28,5 +28,6 @@
   "backup.confirm": "Mevcut ilerleme bu yedekle değiştirilsin mi?",
   "backup.exported": "Yedek indirme başlatıldı. Ayarlar yedeğe dahil değildir.",
   "backup.imported": "İlerleme geri yüklendi. Depolama yoksa kapatmadan önce tekrar dışa aktarın. Ayarlar yedeğe dahil değildir.",
-  "backup.error": "Yedek okunamadı veya kaydedilemedi. Geçerli bir Sambung Ayat JSON yedeği seçin."
+  "backup.error": "Yedek okunamadı veya kaydedilemedi. Geçerli bir Sambung Ayat JSON yedeği seçin.",
+  "footer.suggest": "Özellik öner"
 }

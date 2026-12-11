@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest an idea (add a thumbs up to ideas you want)
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see, and why?
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who would use it (students, teachers, ...)?

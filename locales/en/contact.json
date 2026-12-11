@@ -15,5 +15,7 @@
   "unset": "The contact address has not been set. The site owner needs to fill in {code1} in {code2}.",
   "repo": "Developers can also report through the {repo}.",
   "repo.link": "repository",
-  "mail.from": "From: {name}"
+  "mail.from": "From: {name}",
+  "suggest": "Have a feature idea? Use the form above, or if you have a GitHub account, propose it and vote through the {suggest}.",
+  "suggest.link": "feature request form"
 }

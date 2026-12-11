@@ -28,5 +28,6 @@
   "backup.confirm": "Ganti progres saat ini dengan cadangan ini?",
   "backup.exported": "Unduhan cadangan dimulai. Pengaturan tidak termasuk dalam cadangan.",
   "backup.imported": "Progres dipulihkan. Ekspor lagi sebelum menutup jika penyimpanan tidak tersedia. Pengaturan tidak termasuk dalam cadangan.",
-  "backup.error": "Cadangan tidak dapat dibaca atau disimpan. Pilih cadangan JSON Sambung Ayat yang valid."
+  "backup.error": "Cadangan tidak dapat dibaca atau disimpan. Pilih cadangan JSON Sambung Ayat yang valid.",
+  "footer.suggest": "Usulan fitur"
 }

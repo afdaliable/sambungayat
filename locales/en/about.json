@@ -22,5 +22,9 @@
   "privacy.p": "No accounts and no ads. Your settings, history and mastery stay on your device and can be erased from Settings, \"Delete all my data\". The website uses Google Analytics for visit statistics; the Android app does not. Your answers are never sent to a server. Details are in the privacy policy.",
   "contact.h": "Contact",
   "contact.p": "Suggestions, text error reports, or collaboration: see the {contact} page.",
-  "contact.link": "Contact"
+  "contact.link": "Contact",
+  "support.h": "Support",
+  "support.p": "Sambung Ayat is free, with no ads and no account. If it helps you, a voluntary donation covers the domain and hosting costs. Every feature stays free for everyone.",
+  "support.link": "Donate voluntarily",
+  "support.goal": "Current goal: the Apple developer account fee (US$99 per year) so Sambung Ayat can reach iPhone. Trakteer supports QRIS and e-wallets in Indonesia."
 }
