@@ -29,5 +29,6 @@
   "backup.exported": "Téléchargement lancé. Les réglages ne sont pas inclus dans la sauvegarde.",
   "backup.imported": "Progression restaurée. Sans stockage, exportez à nouveau avant de fermer. Les réglages ne sont pas inclus dans la sauvegarde.",
   "backup.error": "Impossible de lire ou d’enregistrer la sauvegarde. Choisissez une sauvegarde JSON Sambung Ayat valide.",
-  "footer.suggest": "Proposer une fonction"
+  "footer.suggest": "Proposer une fonction",
+  "footer.support": "Soutenir"
 }

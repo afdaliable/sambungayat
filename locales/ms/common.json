@@ -29,5 +29,6 @@
   "backup.exported": "Muat turun sandaran bermula. Tetapan tidak termasuk dalam sandaran.",
   "backup.imported": "Kemajuan dipulihkan. Eksport lagi sebelum menutup jika storan tidak tersedia. Tetapan tidak termasuk dalam sandaran.",
   "backup.error": "Sandaran tidak dapat dibaca atau disimpan. Pilih sandaran JSON Sambung Ayat yang sah.",
-  "footer.suggest": "Cadangkan ciri"
+  "footer.suggest": "Cadangkan ciri",
+  "footer.support": "Sokong"
 }
