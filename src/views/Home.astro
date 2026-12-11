@@ -13,6 +13,8 @@ interface Props {
 const { lang = DEFAULT_LANG } = Astro.props;
 const dict = getDict(lang, ["home", "lib", "quiz"]);
 const h = (key: string, vars?: Record<string, string | number>) => t(dict, `home.${key}`, vars);
+const aboutDict = getDict(lang, ["about"]);
+const sup = (key: string) => t(aboutDict, `about.support.${key}`);
 
 const totalAyah = (
   JSON.parse(readFileSync("public/data/v1/index.json", "utf8")) as { ayahCount: number }[]
@@ -227,6 +229,20 @@ const faqMoreHtml = rich(h("faq.more"), {
         text={`${SITE.name}: ${tagline}`}
         heading={h("share.heading")}
       />
+
+      {
+        (SITE.donateUrl || SITE.trakteerUrl) && (
+          <section id="dukung" data-hide-in-app class="sheet mt-10 p-5 sm:p-6">
+            <h2 class="sub">{sup("h")}</h2>
+            <p class="mt-1 text-muted">{sup("p")}</p>
+            <p class="mt-1 text-muted">{sup("goal")}</p>
+            <p class="mt-4 flex flex-wrap gap-3">
+              {SITE.trakteerUrl && <a class="btn" href={SITE.trakteerUrl} rel="noopener">Trakteer</a>}
+              {SITE.donateUrl && <a class="btn btn-quiet" href={SITE.donateUrl} rel="noopener">GitHub Sponsors</a>}
+            </p>
+          </section>
+        )
+      }
     </div>
   </main>
 </BaseLayout>
@@ -234,6 +250,9 @@ const faqMoreHtml = rich(h("faq.more"), {
 <script type="application/json" id="home-setup-dict" set:html={JSON.stringify(setupDict)} />
 <script>
   import { isNative } from "../lib/native/platform";
+
+  // Play/Apple policy: no external payment links inside the app.
+  if (isNative()) document.querySelector("[data-hide-in-app]")?.remove();
 
   // "Pengaturan lengkap" opens the full setup in place (loaded on demand). Without JS the link goes to /kuis.
   const moreLink = document.querySelector<HTMLAnchorElement>('#home-more a[href$="/kuis"]');
