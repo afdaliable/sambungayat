@@ -14,6 +14,7 @@ const unsetHtml = rich(c("unset"), {
   code1: "<code>SITE.email</code>",
   code2: "<code>src/config/site.ts</code>",
 });
+const suggestHtml = rich(c("suggest"), { suggest: link(`${SITE.repo}/issues/new?template=feature.yml`, c("suggest.link")) });
 const repoHtml = rich(c("repo"), { repo: link(SITE.repo, c("repo.link")) });
 ---
 
@@ -57,7 +58,8 @@ const repoHtml = rich(c("repo"), { repo: link(SITE.repo, c("repo.link")) });
         <p class="sheet mt-6 p-4" set:html={unsetHtml} />
       )
     }
-    {SITE.repo && <p class="prose mt-6" set:html={repoHtml} />}
+    {SITE.repo && <p id="usulan" class="prose mt-6" set:html={suggestHtml} />}
+    {SITE.repo && <p class="prose mt-3" set:html={repoHtml} />}
     </div>
   </main>
 </BaseLayout>

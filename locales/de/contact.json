@@ -15,5 +15,7 @@
   "unset": "Die Kontaktadresse ist noch nicht eingerichtet. Die Betreiber der Website müssen {code1} in {code2} eintragen.",
   "repo": "Entwickler können auch über das {repo} melden.",
   "repo.link": "Repository",
-  "mail.from": "Von: {name}"
+  "mail.from": "Von: {name}",
+  "suggest": "Eine Idee für eine Funktion? Nutze das Formular oben oder schlage sie mit einem GitHub-Konto über das {suggest} vor und stimme dort ab.",
+  "suggest.link": "Formular für Funktionswünsche"
 }

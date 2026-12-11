@@ -22,5 +22,9 @@
   "privacy.p": "Sin cuentas y sin anuncios. Tus ajustes, historial y dominio se guardan solo en tu dispositivo y se pueden borrar desde Ajustes, «Borrar todos mis datos». El sitio web usa Google Analytics para estadísticas de visitas; la app de Android no. Tus respuestas nunca se envían a un servidor. Los detalles están en la política de privacidad.",
   "contact.h": "Contacto",
   "contact.p": "Sugerencias, informes de errores de texto o colaboración: consulta la página de {contact}.",
-  "contact.link": "Contacto"
+  "contact.link": "Contacto",
+  "support.h": "Apoyar",
+  "support.p": "Sambung Ayat es gratis, sin anuncios y sin cuenta. Si te resulta útil, una donación voluntaria cubre el dominio y el alojamiento. Todas las funciones siguen siendo gratuitas para todos.",
+  "support.link": "Donar voluntariamente",
+  "support.goal": "Objetivo actual: la cuota de la cuenta de desarrollador de Apple (99 USD al año) para que Sambung Ayat llegue al iPhone. Trakteer admite QRIS y monederos electrónicos en Indonesia."
 }

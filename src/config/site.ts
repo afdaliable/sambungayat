@@ -9,6 +9,10 @@ export const SITE = {
   repo: "https://github.com/afdaliable/sambungayat",
   /** Contact email; /kontak shows the mail form only when set. */
   email: "halo@sambungayat.com",
+  /** Voluntary donation page (Trakteer, Saweria, ...); /tentang shows the support section only when set. */
+  donateUrl: "https://github.com/sponsors/afdaliable",
+  /** Indonesian donation page (QRIS, e-wallets); has the public iOS-fee goal. */
+  trakteerUrl: "https://trakteer.id/sambungayat",
 } as const;
 
 export const MODES = [

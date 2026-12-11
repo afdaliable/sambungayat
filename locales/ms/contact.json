@@ -15,5 +15,7 @@
   "unset": "Alamat hubungan belum ditetapkan. Pemilik tapak perlu mengisi {code1} dalam {code2}.",
   "repo": "Pembangun juga boleh melapor melalui {repo}.",
   "repo.link": "repositori",
-  "mail.from": "Daripada: {name}"
+  "mail.from": "Daripada: {name}",
+  "suggest": "Ada idea ciri baharu? Gunakan borang di atas, atau jika anda ada akaun GitHub, cadangkan dan undi melalui {suggest}.",
+  "suggest.link": "borang cadangan ciri"
 }

@@ -3,6 +3,7 @@ import translations from "../../data/translations.json";
 import { DEFAULT_LANG, getDict, localePath, t, type Lang } from "../lib/i18n";
 import { link, rich } from "../lib/i18n/rich";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../config/site";
 interface Props {
   lang?: Lang;
 }
@@ -59,6 +60,27 @@ const contactHtml = rich(a("contact.p"), { contact: link(localePath(lang, "/kont
 
     <h2>{a("contact.h")}</h2>
     <p set:html={contactHtml} />
+
+    {
+      (SITE.donateUrl || SITE.trakteerUrl) && (
+        <section id="dukung" data-hide-in-app>
+          <h2>{a("support.h")}</h2>
+          <p>{a("support.p")}</p>
+          <p>{a("support.goal")}</p>
+          <p class="flex flex-wrap gap-3">
+            {SITE.trakteerUrl && <a class="btn" href={SITE.trakteerUrl} rel="noopener">Trakteer</a>}
+            {SITE.donateUrl && <a class="btn btn-quiet" href={SITE.donateUrl} rel="noopener">GitHub Sponsors</a>}
+          </p>
+        </section>
+      )
+    }
     </div>
   </main>
 </BaseLayout>
+
+<script>
+  // Play policy: no external payment links inside the Android app.
+  if ((window as unknown as { Capacitor?: unknown }).Capacitor) {
+    document.querySelector("[data-hide-in-app]")?.remove();
+  }
+</script>

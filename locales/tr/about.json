@@ -22,5 +22,9 @@
   "privacy.p": "Hesap ve reklam yok. Ayarların, geçmişin ve ustalık düzeyin yalnızca cihazında tutulur ve Ayarlar'daki \"Tüm verilerimi sil\" ile silinebilir. Web sitesi ziyaret istatistikleri için Google Analytics kullanır, Android uygulaması kullanmaz. Cevapların hiçbir zaman sunucuya gönderilmez. Ayrıntılar gizlilik politikasındadır.",
   "contact.h": "İletişim",
   "contact.p": "Öneriler, metin hatası bildirimleri veya iş birliği için {contact} sayfasına bak.",
-  "contact.link": "İletişim"
+  "contact.link": "İletişim",
+  "support.h": "Destek",
+  "support.p": "Sambung Ayat ücretsizdir, reklamsız ve hesapsızdır. İşinize yaradıysa gönüllü bir bağış alan adı ve barındırma masraflarına katkı sağlar. Tüm özellikler herkes için ücretsiz kalır.",
+  "support.link": "Gönüllü bağış",
+  "support.goal": "Mevcut hedef: Sambung Ayat'ın iPhone'a gelebilmesi için Apple geliştirici hesabı ücreti (yıllık 99 ABD doları). Trakteer, Endonezya'da QRIS ve e-cüzdanları destekler."
 }

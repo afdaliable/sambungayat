@@ -22,5 +22,9 @@
   "privacy.p": "Keine Konten und keine Werbung. Einstellungen, Verlauf und Lernstand bleiben auf Ihrem Gerät und lassen sich unter Einstellungen, „Alle meine Daten löschen“ entfernen. Die Website nutzt Google Analytics für Besuchsstatistiken, die Android-App nicht. Ihre Antworten werden nie an einen Server gesendet. Details stehen in der Datenschutzerklärung.",
   "contact.h": "Kontakt",
   "contact.p": "Vorschläge, Meldungen von Textfehlern oder Kooperationen: siehe die Seite {contact}.",
-  "contact.link": "Kontakt"
+  "contact.link": "Kontakt",
+  "support.h": "Unterstützen",
+  "support.p": "Sambung Ayat ist kostenlos, ohne Werbung und ohne Konto. Wenn es dir hilft, deckt eine freiwillige Spende die Kosten für Domain und Hosting. Alle Funktionen bleiben für alle kostenlos.",
+  "support.link": "Freiwillig spenden",
+  "support.goal": "Aktuelles Ziel: die Gebühr für das Apple-Entwicklerkonto (99 US-Dollar pro Jahr), damit Sambung Ayat auf das iPhone kommt. Trakteer unterstützt in Indonesien QRIS und E-Wallets."
 }

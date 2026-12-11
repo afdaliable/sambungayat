@@ -22,5 +22,9 @@
   "privacy.p": "Tidak ada akun dan tidak ada iklan. Pengaturan, riwayat, dan penguasaanmu hanya disimpan di perangkatmu dan bisa dihapus lewat Pengaturan, \"Hapus semua data saya\". Situs web memakai Google Analytics untuk statistik kunjungan, aplikasi Android tidak. Jawabanmu tidak pernah dikirim ke server. Rinciannya ada di kebijakan privasi.",
   "contact.h": "Kontak",
   "contact.p": "Saran, laporan kesalahan teks, atau kerja sama: lihat halaman {contact}.",
-  "contact.link": "Kontak"
+  "contact.link": "Kontak",
+  "support.h": "Dukung",
+  "support.p": "Sambung Ayat gratis, tanpa iklan, dan tanpa akun. Kalau terasa bermanfaat, donasi sukarela membantu biaya domain dan hosting. Semua fitur tetap gratis untuk semua orang.",
+  "support.link": "Donasi sukarela",
+  "support.goal": "Target saat ini: biaya akun developer Apple (US$99 per tahun) agar Sambung Ayat bisa hadir di iPhone. Donasi lewat Trakteer mendukung QRIS dan e-wallet."
 }

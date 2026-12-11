@@ -15,5 +15,7 @@
   "unset": "İletişim adresi henüz ayarlanmadı. Site sahibinin {code2} içindeki {code1} alanını doldurması gerekir.",
   "repo": "Geliştiriciler şuradan da bildirebilir: {repo}.",
   "repo.link": "depo",
-  "mail.from": "Gönderen: {name}"
+  "mail.from": "Gönderen: {name}",
+  "suggest": "Özellik fikriniz mi var? Yukarıdaki formu kullanın veya GitHub hesabınız varsa {suggest} üzerinden önerin ve oy verin.",
+  "suggest.link": "özellik öneri formu"
 }

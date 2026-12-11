@@ -15,5 +15,7 @@
   "unset": "Alamat kontak belum diatur. Pemilik situs perlu mengisi {code1} di {code2}.",
   "repo": "Pengembang juga bisa melapor lewat {repo}.",
   "repo.link": "repositori",
-  "mail.from": "Dari: {name}"
+  "mail.from": "Dari: {name}",
+  "suggest": "Punya ide fitur? Tulis lewat formulir di atas, atau kalau punya akun GitHub, ajukan dan beri suara lewat {suggest}.",
+  "suggest.link": "formulir usulan fitur"
 }
