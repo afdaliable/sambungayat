@@ -29,5 +29,6 @@
   "backup.exported": "Sicherungsdownload gestartet. Einstellungen sind nicht in der Sicherung enthalten.",
   "backup.imported": "Fortschritt wiederhergestellt. Ohne Speicher vor dem Schließen erneut exportieren. Einstellungen sind nicht in der Sicherung enthalten.",
   "backup.error": "Sicherung konnte nicht gelesen oder gespeichert werden. Wähle eine gültige Sambung-Ayat-JSON-Sicherung.",
-  "footer.suggest": "Funktion vorschlagen"
+  "footer.suggest": "Funktion vorschlagen",
+  "footer.support": "Unterstützen"
 }
