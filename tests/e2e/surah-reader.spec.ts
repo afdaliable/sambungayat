@@ -121,13 +121,17 @@ test("first word and translation preferences persist on Al-Baqarah without persi
   await expect(row.locator("p:not([lang])")).toBeHidden();
 });
 
-test("saved visibility applies before reader modules load", async ({ page }) => {
+test("saved controls and visibility apply before reader modules load", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("sa:v1:reader", JSON.stringify({ mode: "hide", showTranslation: false }));
   });
   await page.route("**/_astro/*.js", (route) => route.abort());
   await page.goto("/en/surah/al-fatihah");
+  await expect(page.getByRole("radio", { name: "Hide ayah text" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Show all" })).not.toBeChecked();
+  await expect(page.getByRole("checkbox", { name: "Show translation" })).not.toBeChecked();
   const first = page.locator("#ayah-1");
+  await expect(first.locator("[data-audio-ayah]")).toBeHidden();
   await expect(first.locator("p[lang=ar]")).toBeHidden();
   await expect(first.locator("p:not([lang])")).toBeHidden();
 });

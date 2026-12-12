@@ -151,6 +151,16 @@ const jsonLd = [breadcrumb, learning];
             <input class="accent-accent" type="checkbox" data-reader-translation checked />
             {t(dict, "pages.surah.showTranslation")}
           </label>
+          <script is:inline>
+            const controls = document.currentScript.parentElement;
+            const root = document.documentElement;
+            for (const radio of controls.querySelectorAll('input[name="reader-mode"]')) {
+              radio.checked = radio.value === root.dataset.readerMode;
+            }
+            controls.querySelector("[data-reader-translation]").checked =
+              !root.hasAttribute("data-reader-no-translation");
+            controls.setAttribute("data-reader-controls-ready", "");
+          </script>
         </fieldset>
         {basmalah && <p lang="ar" dir="rtl" class="ayah mt-4 text-center" data-basmalah>{basmalah}</p>}
         <ol class="rows mt-4" role="list" data-reader={s.n}>
@@ -228,6 +238,9 @@ const jsonLd = [breadcrumb, learning];
   }
   :global(html[data-reader-mode]) .reader-controls {
     display: block;
+  }
+  .reader-controls:not([data-reader-controls-ready]) {
+    visibility: hidden;
   }
   :global(html:is([data-reader-mode="hide"], [data-reader-mode="first"])) .reader-reveal {
     display: grid;
