@@ -7,10 +7,10 @@ interface Props {
   lang?: Lang;
 }
 const { lang = DEFAULT_LANG } = Astro.props;
-const dict = getDict(lang, ["privacy"]);
+const dict = getDict(lang, ["privacy", "reader"]);
 const p = (key: string, vars?: Record<string, string | number>) => t(dict, `privacy.${key}`, vars);
 // Bump when the policy text changes.
-const UPDATED = "2026-11-15";
+const UPDATED = "2026-12-12";
 const sections = [1, 2, 3, 4, 5, 6, 7].map((n) => [p(`${n}.h`), p(`${n}.p`, { email: SITE.email })] as const);
 ---
 
@@ -21,10 +21,11 @@ const sections = [1, 2, 3, 4, 5, 6, 7].map((n) => [p(`${n}.h`), p(`${n}.p`, { em
     <p class="measure mt-4 text-lg text-muted">{p("intro")}</p>
     <div class="rows measure mt-8">
       {
-        sections.map(([h, body]) => (
+        sections.map(([h, body], i) => (
           <section class="py-5">
             <h2 class="sub">{h}</h2>
             <p class="mt-2 text-muted">{body}</p>
+            {i === 0 && <p class="mt-2 text-muted">{t(dict, "reader.privacy")}</p>}
           </section>
         ))
       }

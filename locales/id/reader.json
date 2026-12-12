@@ -1,0 +1,10 @@
+{
+  "resume": "Lanjut baca",
+  "reference": "{name}, ayat {n}",
+  "toggle": "Tandai ayat {n}",
+  "bookmarks": "Penanda ayat",
+  "empty": "Belum ada penanda ayat.",
+  "remove": "Hapus",
+  "removeNamed": "Hapus penanda: {ayah}",
+  "privacy": "Posisi terakhir membaca dan penanda ayat juga hanya disimpan di perangkatmu."
+}

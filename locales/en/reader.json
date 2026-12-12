@@ -1,0 +1,10 @@
+{
+  "resume": "Continue reading",
+  "reference": "{name}, ayah {n}",
+  "toggle": "Bookmark ayah {n}",
+  "bookmarks": "Ayah bookmarks",
+  "empty": "No ayah bookmarks yet.",
+  "remove": "Remove",
+  "removeNamed": "Remove bookmark: {ayah}",
+  "privacy": "Your last reading position and ayah bookmarks are also stored only on your device."
+}

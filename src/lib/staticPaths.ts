@@ -6,6 +6,14 @@ import { PREFIXED_LANGS, type Lang } from "./i18n";
 const readJson = <T>(file: string) =>
   JSON.parse(readFileSync(`public/data/v1/${file}`, "utf8")) as T;
 
+export function readerIndex() {
+  return readJson<SurahMeta[]>("index.json").map(({ slug, nameLatin, ayahCount }) => ({
+    slug,
+    nameLatin,
+    ayahCount,
+  }));
+}
+
 export function surahPaths() {
   const all = readJson<SurahMeta[]>("index.json");
   const surahs = all.map((s) =>

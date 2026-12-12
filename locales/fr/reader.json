@@ -1,0 +1,10 @@
+{
+  "resume": "Reprendre la lecture",
+  "reference": "{name}, verset {n}",
+  "toggle": "Marquer le verset {n}",
+  "bookmarks": "Versets favoris",
+  "empty": "Aucun verset favori pour le moment.",
+  "remove": "Retirer",
+  "removeNamed": "Retirer le favori : {ayah}",
+  "privacy": "Votre dernière position de lecture et vos versets favoris sont également conservés uniquement sur votre appareil."
+}
