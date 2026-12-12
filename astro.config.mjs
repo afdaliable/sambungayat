@@ -103,7 +103,11 @@ export default defineConfig({
             // Only serves audio the user saved via AudioDownload (Range-capable); live fetches are not cached.
             urlPattern: ({ url }) => url.hostname === "everyayah.com",
             handler: "CacheFirst",
-            options: { cacheName: "sa-audio", rangeRequests: true },
+            options: {
+              cacheName: "sa-audio",
+              rangeRequests: true,
+              plugins: [{ cacheWillUpdate: async () => null }],
+            },
           },
           {
             urlPattern: ({ url }) => url.pathname.startsWith("/fonts/"),

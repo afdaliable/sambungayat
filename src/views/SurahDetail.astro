@@ -2,6 +2,7 @@
 import { DEFAULT_LANG, getDict, localePath, t, tp, type Lang } from "../lib/i18n";
 import { trTexts } from "../lib/translationFile";
 import { splitFirstWord } from "../lib/quran/readerText";
+import { PLAY_COUNTS, PLAY_GAPS } from "../lib/quran/readerPlayback";
 import { READER_MODES, READER_STORAGE_KEY } from "../lib/storage/reader";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ShareBar from "../components/ui/ShareBar.astro";
@@ -135,7 +136,7 @@ const jsonLd = [breadcrumb, learning];
         />
       </div>
 
-      <section class="min-w-0">
+      <section class="min-w-0" data-reader-section>
         <h2 class="sub">{t(dict, "pages.surah.reader")}</h2>
         <fieldset class="reader-controls mt-4 rounded-md border border-rule px-3" data-reader-controls>
           <legend class="px-1 font-semibold">{t(dict, "pages.surah.memorization")}</legend>
@@ -163,11 +164,18 @@ const jsonLd = [breadcrumb, learning];
           </script>
         </fieldset>
         {basmalah && <p lang="ar" dir="rtl" class="ayah mt-4 text-center" data-basmalah>{basmalah}</p>}
+        <audio data-reader-audio preload="none" crossorigin="anonymous" hidden></audio>
+        <div class="reader-audio-banner sticky z-10">
+          <button type="button" class="btn min-h-11" data-audio-stop hidden>
+            {t(dict, "pages.surah.audioStop")}
+          </button>
+          <p role="status" data-audio-status={t(dict, "pages.surah.audioError")}></p>
+        </div>
         <ol class="rows mt-4" role="list" data-reader={s.n}>
           {readerVerses.map((x) => (
             <li id={`ayah-${x.a}`} class="reader-ayah scroll-mbs-4 px-2 py-4">
               <div class="flex min-h-11 items-center justify-between gap-2">
-                <a class="lnk num inline-flex min-h-11 items-center" href={`#ayah-${x.a}`}>
+                <a id={`ayah-label-${x.a}`} class="lnk num inline-flex min-h-11 items-center" href={`#ayah-${x.a}`}>
                   {t(dict, "pages.surah.ayah", { n: x.a })}
                 </a>
                 <button
@@ -189,8 +197,29 @@ const jsonLd = [breadcrumb, learning];
                   hidden
                 >
                   <svg class="size-5 reader-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
-                  <svg class="size-5 reader-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zm6 0h4v14h-4z"></path></svg>
+                  <svg class="size-5 reader-stop" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"></path></svg>
                 </button>
+              </div>
+              <div data-audio-controls role="group" aria-labelledby={`ayah-label-${x.a}`} class="mb-2 flex flex-wrap gap-x-3 gap-y-2 text-sm text-muted" hidden>
+                <label class="flex max-w-full flex-wrap items-center gap-1.5">
+                  {t(dict, "pages.surah.audioMode")}
+                  <select class="field min-h-11 max-w-full w-auto" data-audio-mode>
+                    {PLAY_COUNTS.map((count) => (
+                      <option value={count}>{count === "loop"
+                        ? t(dict, "pages.surah.audioLoop")
+                        : t(dict, "pages.surah.audioPlays", { n: count })}</option>
+                    ))}
+                    <option value="continuous">{t(dict, "pages.surah.audioContinuous")}</option>
+                  </select>
+                </label>
+                <label class="flex max-w-full flex-wrap items-center gap-1.5">
+                  {t(dict, "pages.surah.audioGap")}
+                  <select class="field min-h-11 max-w-full w-auto" data-audio-gap>
+                    {PLAY_GAPS.map((seconds) => (
+                      <option value={seconds}>{t(dict, "pages.surah.audioSeconds", { n: seconds })}</option>
+                    ))}
+                  </select>
+                </label>
               </div>
               <p id={`ayah-text-${x.a}`} lang="ar" dir="rtl" class="ayah reader-arabic wrap-anywhere"><span>{x.parts[0]}</span><span class="reader-rest">{x.parts[1]}</span></p>
               <p class="reader-translation mt-2 text-sm text-muted wrap-anywhere">
@@ -225,9 +254,10 @@ const jsonLd = [breadcrumb, learning];
   import { initReaderMemorization } from "../lib/quran/readerMemorization";
 
   const reader = document.querySelector<HTMLElement>("[data-reader]");
+  const section = document.querySelector<HTMLElement>("[data-reader-section]");
   const controls = document.querySelector<HTMLFieldSetElement>("[data-reader-controls]");
   if (reader && controls) initReaderMemorization(reader, controls);
-  if (reader) initReaderAudio(reader);
+  if (section) initReaderAudio(section);
 </script>
 
 <style>
@@ -251,11 +281,27 @@ const jsonLd = [breadcrumb, learning];
   .reader-reveal[aria-expanded="false"] .reader-hide-label {
     visibility: hidden;
   }
-  .reader-ayah:target {
+  .reader-ayah:target,
+  .reader-ayah[data-audio-current] {
     background: var(--card);
     box-shadow: inset 0 0 0 1px var(--accent);
   }
-  .reader-audio[aria-pressed="false"] .reader-pause,
+  .reader-ayah[data-audio-current] {
+    scroll-margin-block-start: calc(var(--sat, 0px) + 4rem);
+  }
+  .reader-audio-banner {
+    inset-block-start: var(--sat, 0px);
+  }
+  .reader-audio-banner:has([data-audio-stop]:not([hidden])),
+  .reader-audio-banner:has([data-audio-status]:not(:empty)) {
+    background: var(--paper);
+    padding-block: 0.25rem;
+    border-block-end: 1px solid var(--rule);
+  }
+  [data-audio-status] {
+    color: var(--ink);
+  }
+  .reader-audio[aria-pressed="false"] .reader-stop,
   .reader-audio[aria-pressed="true"] .reader-play {
     display: none;
   }
