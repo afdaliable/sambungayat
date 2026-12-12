@@ -4,6 +4,7 @@ import { trTexts } from "../lib/translationFile";
 import { splitFirstWord } from "../lib/quran/readerText";
 import { PLAY_COUNTS, PLAY_GAPS } from "../lib/quran/readerPlayback";
 import { READER_MODES, READER_STORAGE_KEY } from "../lib/storage/reader";
+import { readerIndex } from "../lib/staticPaths";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ShareBar from "../components/ui/ShareBar.astro";
 import { SITE } from "../config/site";
@@ -22,7 +23,8 @@ const { s, prev, next, verses, basmalah, lang = DEFAULT_LANG } = Astro.props;
 const readerVerses = verses.map((verse) => ({ ...verse, parts: splitFirstWord(verse.ar) }));
 const texts = trTexts(lang, s.n);
 const edition = lang === DEFAULT_LANG ? "id.indonesian" : `${translations[lang].edition} (${translations[lang].name})`;
-const dict = getDict(lang, ["pages", "about"]);
+const dict = getDict(lang, ["pages", "about", "reader"]);
+const ayahCounts = readerIndex().map(({ ayahCount }) => ayahCount).join(",");
 const juzText =
   s.juz.length > 1
     ? t(dict, "pages.juzText.range", { from: s.juz[0]!, to: s.juz[s.juz.length - 1]! })
@@ -171,10 +173,10 @@ const jsonLd = [breadcrumb, learning];
           </button>
           <p role="status" data-audio-status={t(dict, "pages.surah.audioError")}></p>
         </div>
-        <ol class="rows mt-4" role="list" data-reader={s.n}>
+        <ol class="rows mt-4" role="list" data-reader={s.n} data-ayah-counts={ayahCounts}>
           {readerVerses.map((x) => (
-            <li id={`ayah-${x.a}`} class="reader-ayah scroll-mbs-4 px-2 py-4">
-              <div class="flex min-h-11 items-center justify-between gap-2">
+            <li id={`ayah-${x.a}`} class="reader-ayah scroll-mbs-4 px-2 py-4" data-reading-ayah={x.a}>
+              <div class="flex min-h-11 flex-wrap items-center gap-2">
                 <a id={`ayah-label-${x.a}`} class="lnk num inline-flex min-h-11 items-center" href={`#ayah-${x.a}`}>
                   {t(dict, "pages.surah.ayah", { n: x.a })}
                 </a>
@@ -188,17 +190,29 @@ const jsonLd = [breadcrumb, learning];
                   <span class="reader-reveal-label col-start-1 row-start-1">{t(dict, "pages.surah.revealAyah", { n: x.a })}</span>
                   <span class="reader-hide-label col-start-1 row-start-1">{t(dict, "pages.surah.hideAyah", { n: x.a })}</span>
                 </button>
-                <button
-                  type="button"
-                  class="reader-audio flex size-11 shrink-0 items-center justify-center rounded-md border border-rule text-accent hover:bg-card"
-                  data-audio-ayah={x.a}
-                  aria-label={t(dict, "pages.surah.play", { n: x.a })}
-                  aria-pressed="false"
-                  hidden
-                >
-                  <svg class="size-5 reader-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
-                  <svg class="size-5 reader-stop" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"></path></svg>
-                </button>
+                <div class="ms-auto flex gap-2">
+                  <button
+                    type="button"
+                    class="reader-audio flex size-11 shrink-0 items-center justify-center rounded-md border border-rule text-accent hover:bg-card"
+                    data-audio-ayah={x.a}
+                    aria-label={t(dict, "pages.surah.play", { n: x.a })}
+                    aria-pressed="false"
+                    hidden
+                  >
+                    <svg class="size-5 reader-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                    <svg class="size-5 reader-stop" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"></path></svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="group flex size-11 shrink-0 items-center justify-center rounded-md border border-rule text-accent hover:bg-card"
+                    data-bookmark-ayah={x.a}
+                    aria-label={t(dict, "reader.toggle", { n: x.a })}
+                    aria-pressed="false"
+                    hidden
+                  >
+                    <svg class="size-5 fill-none group-aria-pressed:fill-current" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"></path></svg>
+                  </button>
+                </div>
               </div>
               <div data-audio-controls role="group" aria-labelledby={`ayah-label-${x.a}`} class="mb-2 flex flex-wrap gap-x-3 gap-y-2 text-sm text-muted" hidden>
                 <label class="flex max-w-full flex-wrap items-center gap-1.5">
@@ -252,12 +266,14 @@ const jsonLd = [breadcrumb, learning];
 <script>
   import { initReaderAudio } from "../lib/quran/readerAudio";
   import { initReaderMemorization } from "../lib/quran/readerMemorization";
+  import { initReaderProgress } from "../lib/quran/readerProgress";
 
   const reader = document.querySelector<HTMLElement>("[data-reader]");
   const section = document.querySelector<HTMLElement>("[data-reader-section]");
   const controls = document.querySelector<HTMLFieldSetElement>("[data-reader-controls]");
   if (reader && controls) initReaderMemorization(reader, controls);
   if (section) initReaderAudio(section);
+  if (reader) initReaderProgress(reader);
 </script>
 
 <style>

@@ -1,0 +1,50 @@
+---
+import { getDict, t, type Lang } from "../../lib/i18n";
+import { readerIndex } from "../../lib/staticPaths";
+import { READER_STORAGE_KEY } from "../../lib/storage/reader";
+import { surahReaderLink } from "../../lib/surahReaderLink";
+import continueReadingScript from "../../lib/quran/continueReading.js?url&no-inline";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = getDict(lang, ["reader"]);
+const surahs = readerIndex().map(({ slug, nameLatin, ayahCount }) => ({
+  href: surahReaderLink(lang, slug),
+  name: nameLatin,
+  ayahCount,
+}));
+const reference = t(dict, "reader.reference");
+---
+
+<div
+  class="hidden"
+  hidden
+  data-continue-reading
+  data-surahs={JSON.stringify(surahs)}
+  data-reference={reference}
+  data-storage-key={READER_STORAGE_KEY}
+>
+  <a class="sheet flex items-center gap-3 p-4 hover:border-accent">
+    <span class="min-w-0 flex-1">
+      <span class="block text-lg font-extrabold text-accent">{t(dict, "reader.resume")}</span>
+      <span class="block text-sm text-muted" data-last-ayah></span>
+    </span>
+    <svg
+      class="size-5 shrink-0 text-accent rtl:-scale-x-100"
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 10h12m-5-5 5 5-5 5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+  </a>
+  <script is:inline src={continueReadingScript}></script>
+</div>

@@ -32,6 +32,7 @@ const path = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
 const canonical = new URL(path, SITE.url).href;
 // Same page in every language, for hreflang (x-default = Indonesian, the unprefixed original).
 const basePath = stripLang(path).path;
+const isReader = basePath.startsWith("/surah/");
 const alternates = [DEFAULT_LANG as Lang, ...PREFIXED_LANGS].map((l) => ({
   lang: l,
   href: new URL(localePath(l, basePath), SITE.url).href,
@@ -104,14 +105,15 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    {import.meta.env.PUBLIC_CF_BEACON_TOKEN && (
+    {isReader && <meta name="referrer" content="no-referrer" />}
+    {!isReader && import.meta.env.PUBLIC_CF_BEACON_TOKEN && (
       <script
         defer
         src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon={JSON.stringify({ token: import.meta.env.PUBLIC_CF_BEACON_TOKEN })}
       />
     )}
-    {import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN && (
+    {!isReader && import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN && (
       <>
         <script
           defer
@@ -127,7 +129,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         </script>
       </>
     )}
-    <script is:inline>
+    {!isReader && <script is:inline>
       // Google Analytics 4. Web only: the Android app bundles its own files and does not call out.
       if (!window.Capacitor) {
         window.dataLayer = window.dataLayer || [];
@@ -143,7 +145,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         ga.src = "https://www.googletagmanager.com/gtag/js?id=G-1RR21L8Q79";
         document.head.appendChild(ga);
       }
-    </script>
+    </script>}
     {ld.map((o) => (
       <script type="application/ld+json" set:html={JSON.stringify(o)} />
     ))}

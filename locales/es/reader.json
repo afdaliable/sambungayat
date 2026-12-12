@@ -1,0 +1,10 @@
+{
+  "resume": "Continuar la lectura",
+  "reference": "{name}, aleya {n}",
+  "toggle": "Marcar la aleya {n}",
+  "bookmarks": "Marcadores de aleyas",
+  "empty": "Todavía no hay marcadores de aleyas.",
+  "remove": "Eliminar",
+  "removeNamed": "Eliminar marcador: {ayah}",
+  "privacy": "Tu última posición de lectura y tus marcadores de aleyas también se guardan solo en tu dispositivo."
+}

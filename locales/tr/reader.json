@@ -1,0 +1,10 @@
+{
+  "resume": "Okumaya devam et",
+  "reference": "{name}, {n}. ayet",
+  "toggle": "{n}. ayeti yer imlerine ekle",
+  "bookmarks": "Ayet yer imleri",
+  "empty": "Henüz ayet yer imi yok.",
+  "remove": "Kaldır",
+  "removeNamed": "Yer imini kaldır: {ayah}",
+  "privacy": "Son okuma konumunuz ve ayet yer imleriniz de yalnızca cihazınızda saklanır."
+}

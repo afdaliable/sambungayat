@@ -1,0 +1,49 @@
+---
+import { getDict, t, type Lang } from "../../lib/i18n";
+import { readerIndex } from "../../lib/staticPaths";
+import { surahReaderLink } from "../../lib/surahReaderLink";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = getDict(lang, ["reader"]);
+const surahs = readerIndex().map(({ slug, nameLatin, ayahCount }) => ({
+  href: surahReaderLink(lang, slug),
+  name: nameLatin,
+  ayahCount,
+}));
+---
+
+<section
+  class="sheet p-4"
+  data-reader-bookmarks
+  data-surahs={JSON.stringify(surahs)}
+  data-reference={t(dict, "reader.reference")}
+  data-remove={t(dict, "reader.removeNamed")}
+  aria-labelledby="reader-bookmarks-title"
+  hidden
+>
+  <h2 id="reader-bookmarks-title" class="sub" tabindex="-1">
+    {t(dict, "reader.bookmarks")}
+  </h2>
+  <p data-bookmarks-empty class="mt-2 text-muted">
+    {t(dict, "reader.empty")}
+  </p>
+  <ul class="rows mt-2" data-bookmark-list hidden></ul>
+  <template>
+    <li class="flex flex-wrap items-center justify-between gap-x-3 px-1 py-1">
+      <a class="lnk inline-flex min-h-11 items-center"></a>
+      <button type="button" class="btn-quiet min-h-11 text-sm">
+        {t(dict, "reader.remove")}
+      </button>
+    </li>
+  </template>
+</section>
+
+<script>
+  import { initReaderBookmarks } from "../../lib/quran/readerBookmarks";
+
+  const panel = document.querySelector<HTMLElement>("[data-reader-bookmarks]");
+  if (panel) initReaderBookmarks(panel);
+</script>

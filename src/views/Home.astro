@@ -1,7 +1,8 @@
 ---
 import { DEFAULT_LANG, LANGS, getDict, localePath, t, type Lang } from "../lib/i18n";
 import { link, rich } from "../lib/i18n/rich";
-import { readFileSync } from "node:fs";
+import { readerIndex } from "../lib/staticPaths";
+import ContinueReading from "../components/ui/ContinueReading.astro";
 import HomeSample from "../components/ui/HomeSample.astro";
 import ShareBar from "../components/ui/ShareBar.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -16,9 +17,7 @@ const h = (key: string, vars?: Record<string, string | number>) => t(dict, `home
 const aboutDict = getDict(lang, ["about"]);
 const sup = (key: string) => t(aboutDict, `about.support.${key}`);
 
-const totalAyah = (
-  JSON.parse(readFileSync("public/data/v1/index.json", "utf8")) as { ayahCount: number }[]
-).reduce((sum, s) => sum + s.ayahCount, 0);
+const totalAyah = readerIndex().reduce((sum, s) => sum + s.ayahCount, 0);
 const fmt = (n: number) => n.toLocaleString(LANGS[lang].locale);
 
 const steps = [1, 2, 3].map((n) => ({ t: h(`how.${n}.t`), d: h(`how.${n}.d`) }));
@@ -137,13 +136,16 @@ const faqMoreHtml = rich(h("faq.more"), {
     <div class="wrap">
       <div class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:items-start lg:gap-14">
         <p class="measure text-lg">{h("intro", { total: fmt(totalAyah) })}</p>
-        <a href={localePath(lang, "/harian")} class="sheet group flex items-center gap-4 p-4 hover:border-accent">
-          <span class="flex-1">
-            <span class="block text-lg font-extrabold text-accent">{h("daily.title")}</span>
-            <span class="block text-sm text-muted">{h("daily.desc")}</span>
-          </span>
-          <svg class="size-5 shrink-0 text-accent rtl:-scale-x-100" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        </a>
+        <div class="grid gap-3">
+          <ContinueReading lang={lang} />
+          <a href={localePath(lang, "/harian")} class="sheet group flex items-center gap-4 p-4 hover:border-accent">
+            <span class="flex-1">
+              <span class="block text-lg font-extrabold text-accent">{h("daily.title")}</span>
+              <span class="block text-sm text-muted">{h("daily.desc")}</span>
+            </span>
+            <svg class="size-5 shrink-0 text-accent rtl:-scale-x-100" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+        </div>
       </div>
 
       <div class="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-14">
