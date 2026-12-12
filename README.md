@@ -6,7 +6,15 @@ A free Quran memorization quiz with no login: Continue the Ayah, Previous Ayah, 
 
 Bahasa Indonesia: [README.id.md](README.id.md). Technical docs: [English](docs/developer-guide.md) · [Bahasa Indonesia](docs/developer-guide.id.md).
 
-<!-- TODO: add 3-4 screenshots (home, question, result, teacher mode) in docs/screenshots -->
+## Screenshots
+
+<img src="docs/screenshots/home.png" width="230" alt="Home screen with six quiz modes and a juz selector"> <img src="docs/screenshots/reader.png" width="230" alt="Surah reader in first-word-only mode, with ayah 1 revealed and bookmarked and audio set to repeat three times"> <img src="docs/screenshots/teacher-link.png" width="230" alt="Teacher Mode with a shareable quiz link and QR code">
+
+**Quiz question and result**
+
+<img src="docs/screenshots/quiz.png" width="700" alt="Continue the Verse quiz with four ayah choices, next to the 4 out of 5 result with buttons to practice the missed question and read the surah">
+
+Quran text shown in the screenshots: [Tanzil Project](https://tanzil.net) (Uthmani edition; see [NOTICE.md](NOTICE.md)).
 
 ## Features
 
