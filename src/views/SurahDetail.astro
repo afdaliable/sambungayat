@@ -1,6 +1,8 @@
 ---
 import { DEFAULT_LANG, getDict, localePath, t, tp, type Lang } from "../lib/i18n";
 import { trTexts } from "../lib/translationFile";
+import { splitFirstWord } from "../lib/quran/readerText";
+import { READER_MODES, READER_STORAGE_KEY } from "../lib/storage/reader";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ShareBar from "../components/ui/ShareBar.astro";
 import { SITE } from "../config/site";
@@ -16,6 +18,7 @@ interface Props {
   basmalah?: string;
 }
 const { s, prev, next, verses, basmalah, lang = DEFAULT_LANG } = Astro.props;
+const readerVerses = verses.map((verse) => ({ ...verse, parts: splitFirstWord(verse.ar) }));
 const texts = trTexts(lang, s.n);
 const edition = lang === DEFAULT_LANG ? "id.indonesian" : `${translations[lang].edition} (${translations[lang].name})`;
 const dict = getDict(lang, ["pages", "about"]);
@@ -63,6 +66,17 @@ const jsonLd = [breadcrumb, learning];
 ---
 
 <BaseLayout lang={lang} title={title} description={description} jsonLd={jsonLd} preloadFont>
+  <script slot="head" define:vars={{ READER_MODES, READER_STORAGE_KEY }}>
+    const root = document.documentElement;
+    root.dataset.readerMode = "all";
+    try {
+      const saved = JSON.parse(localStorage.getItem(READER_STORAGE_KEY) || "null");
+      if (READER_MODES.includes(saved?.mode)) root.dataset.readerMode = saved.mode;
+      root.toggleAttribute("data-reader-no-translation", saved?.showTranslation === false);
+    } catch {
+      /* storage unavailable: keep defaults */
+    }
+  </script>
   <main id="main" class="wrap py-6 lg:py-10">
     <nav aria-label={t(dict, "pages.breadcrumb.label")} class="text-sm text-muted">
       <a class="lnk" href={localePath(lang, "/surah")}>
@@ -123,9 +137,34 @@ const jsonLd = [breadcrumb, learning];
 
       <section class="min-w-0">
         <h2 class="sub">{t(dict, "pages.surah.reader")}</h2>
+        <fieldset class="reader-controls mt-4 rounded-md border border-rule px-3" data-reader-controls>
+          <legend class="px-1 font-semibold">{t(dict, "pages.surah.memorization")}</legend>
+          <div class="flex flex-wrap gap-x-4">
+            {READER_MODES.map((mode) => (
+              <label class="inline-flex min-h-11 items-center gap-2">
+                <input class="accent-accent" type="radio" name="reader-mode" value={mode} checked={mode === "all"} />
+                {t(dict, `pages.surah.mode.${mode}`)}
+              </label>
+            ))}
+          </div>
+          <label class="inline-flex min-h-11 items-center gap-2">
+            <input class="accent-accent" type="checkbox" data-reader-translation checked />
+            {t(dict, "pages.surah.showTranslation")}
+          </label>
+          <script is:inline>
+            const controls = document.currentScript.parentElement;
+            const root = document.documentElement;
+            for (const radio of controls.querySelectorAll('input[name="reader-mode"]')) {
+              radio.checked = radio.value === root.dataset.readerMode;
+            }
+            controls.querySelector("[data-reader-translation]").checked =
+              !root.hasAttribute("data-reader-no-translation");
+            controls.setAttribute("data-reader-controls-ready", "");
+          </script>
+        </fieldset>
         {basmalah && <p lang="ar" dir="rtl" class="ayah mt-4 text-center" data-basmalah>{basmalah}</p>}
         <ol class="rows mt-4" role="list" data-reader={s.n}>
-          {verses.map((x) => (
+          {readerVerses.map((x) => (
             <li id={`ayah-${x.a}`} class="reader-ayah scroll-mbs-4 px-2 py-4">
               <div class="flex min-h-11 items-center justify-between gap-2">
                 <a class="lnk num inline-flex min-h-11 items-center" href={`#ayah-${x.a}`}>
@@ -133,7 +172,17 @@ const jsonLd = [breadcrumb, learning];
                 </a>
                 <button
                   type="button"
-                  class="reader-audio flex size-11 items-center justify-center rounded-md border border-rule text-accent hover:bg-card"
+                  class="reader-reveal btn-quiet ms-auto min-h-11 min-w-0 px-2 py-1 text-sm motion-reduce:transition-none"
+                  data-reader-reveal
+                  aria-controls={`ayah-text-${x.a}`}
+                  aria-expanded="false"
+                >
+                  <span class="reader-reveal-label col-start-1 row-start-1">{t(dict, "pages.surah.revealAyah", { n: x.a })}</span>
+                  <span class="reader-hide-label col-start-1 row-start-1">{t(dict, "pages.surah.hideAyah", { n: x.a })}</span>
+                </button>
+                <button
+                  type="button"
+                  class="reader-audio flex size-11 shrink-0 items-center justify-center rounded-md border border-rule text-accent hover:bg-card"
                   data-audio-ayah={x.a}
                   aria-label={t(dict, "pages.surah.play", { n: x.a })}
                   aria-pressed="false"
@@ -143,10 +192,8 @@ const jsonLd = [breadcrumb, learning];
                   <svg class="size-5 reader-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zm6 0h4v14h-4z"></path></svg>
                 </button>
               </div>
-              <p lang="ar" dir="rtl" class="ayah wrap-anywhere">
-                {x.ar}
-              </p>
-              <p class="mt-2 text-sm text-muted wrap-anywhere">
+              <p id={`ayah-text-${x.a}`} lang="ar" dir="rtl" class="ayah reader-arabic wrap-anywhere"><span>{x.parts[0]}</span><span class="reader-rest">{x.parts[1]}</span></p>
+              <p class="reader-translation mt-2 text-sm text-muted wrap-anywhere">
                 {texts ? texts[x.a - 1] : x.id}
               </p>
             </li>
@@ -175,12 +222,35 @@ const jsonLd = [breadcrumb, learning];
 
 <script>
   import { initReaderAudio } from "../lib/quran/readerAudio";
+  import { initReaderMemorization } from "../lib/quran/readerMemorization";
 
   const reader = document.querySelector<HTMLElement>("[data-reader]");
+  const controls = document.querySelector<HTMLFieldSetElement>("[data-reader-controls]");
+  if (reader && controls) initReaderMemorization(reader, controls);
   if (reader) initReaderAudio(reader);
 </script>
 
 <style>
+  .reader-controls,
+  .reader-reveal,
+  :global(html[data-reader-no-translation]) .reader-translation {
+    display: none;
+  }
+  :global(html[data-reader-mode]) .reader-controls {
+    display: block;
+  }
+  .reader-controls:not([data-reader-controls-ready]) {
+    visibility: hidden;
+  }
+  :global(html:is([data-reader-mode="hide"], [data-reader-mode="first"])) .reader-reveal {
+    display: grid;
+  }
+  :global(html[data-reader-mode="hide"]) .reader-ayah:not(:has(.reader-reveal[aria-expanded="true"])) .reader-arabic,
+  :global(html[data-reader-mode="first"]) .reader-ayah:not(:has(.reader-reveal[aria-expanded="true"])) .reader-rest,
+  .reader-reveal[aria-expanded="true"] .reader-reveal-label,
+  .reader-reveal[aria-expanded="false"] .reader-hide-label {
+    visibility: hidden;
+  }
   .reader-ayah:target {
     background: var(--card);
     box-shadow: inset 0 0 0 1px var(--accent);
