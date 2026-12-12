@@ -9,6 +9,7 @@ type RawSurah = {
   number: number;
   name: string;
   englishName: string;
+  englishNameTranslation: string;
   revelationType: string;
   ayahs: RawAyah[];
 };
@@ -24,6 +25,17 @@ const read = async (f: string) => JSON.parse(await readFile(`data/raw/${f}`, "ut
 const ar = (await read("quran-uthmani.json")).data.surahs;
 const idn = (await read("id.indonesian.json")).data.surahs;
 if (ar.length !== 114 || idn.length !== 114) throw new Error("expected 114 surahs in raw data");
+
+const meaningsId = JSON.parse(await readFile("data/surah-meanings-id.json", "utf8")) as string[];
+const meaningsEn = ar.map((s) => s.englishNameTranslation);
+for (const [lang, meanings] of Object.entries({ id: meaningsId, en: meaningsEn })) {
+  if (
+    !Array.isArray(meanings) ||
+    meanings.length !== ar.length ||
+    meanings.some((meaning) => typeof meaning !== "string" || !meaning.trim())
+  )
+    throw new Error(`expected 114 non-empty surah meanings for ${lang}`);
+}
 
 const bom = (s: string) => s.replaceAll(BOM, "").trim();
 
@@ -137,4 +149,8 @@ await writeFile(
   `${OUT}/manifest.json`,
   JSON.stringify({ version: DATA_VERSION, builtAt: new Date().toISOString(), files: hashes }),
 );
+// Publish separately so the immutable v1 index, surah files and manifest hash list stay unchanged.
+await mkdir(`${OUT}/meanings`, { recursive: true });
+await writeFile(`${OUT}/meanings/id.json`, JSON.stringify(meaningsId));
+await writeFile(`${OUT}/meanings/en.json`, JSON.stringify(meaningsEn));
 console.log(`data built: ${surahs.length} surahs, ${ambiguous.length} ambiguous ayahs`);

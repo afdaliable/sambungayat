@@ -2,6 +2,7 @@
 import { DEFAULT_LANG, getDict, localePath, t, tp, type Lang } from "../lib/i18n";
 import { readFileSync } from "node:fs";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { surahMeanings } from "../lib/surahMeanings";
 import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 
 const surahs = JSON.parse(readFileSync("public/data/v1/index.json", "utf8")) as SurahMeta[];
@@ -10,6 +11,7 @@ interface Props {
 }
 const { lang = DEFAULT_LANG } = Astro.props;
 const dict = getDict(lang, ["pages"]);
+const { meaningLang, names } = surahMeanings(lang);
 ---
 
 <BaseLayout
@@ -29,6 +31,7 @@ const dict = getDict(lang, ["pages"]);
             <span class="num w-8 shrink-0 text-muted">{s.n}</span>
             <span class="min-w-0 flex-1">
               <span class="font-semibold group-hover:text-accent group-hover:underline">{s.nameLatin}</span>
+              <span class="block text-sm text-muted"><bdi lang={meaningLang}>{names[s.n - 1]}</bdi></span>
               <span class="block text-sm text-muted">
                 {t(dict, "pages.surah.meta", {
                   revelation: t(dict, `pages.revelation.${s.revelation}`),

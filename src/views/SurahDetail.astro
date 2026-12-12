@@ -5,6 +5,7 @@ import { splitFirstWord } from "../lib/quran/readerText";
 import { PLAY_COUNTS, PLAY_GAPS } from "../lib/quran/readerPlayback";
 import { READER_MODES, READER_STORAGE_KEY } from "../lib/storage/reader";
 import { readerIndex } from "../lib/staticPaths";
+import { surahMeanings } from "../lib/surahMeanings";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ShareBar from "../components/ui/ShareBar.astro";
 import { SITE } from "../config/site";
@@ -20,6 +21,8 @@ interface Props {
   basmalah?: string;
 }
 const { s, prev, next, verses, basmalah, lang = DEFAULT_LANG } = Astro.props;
+const { meaningLang, names } = surahMeanings(lang);
+const meaning = names[s.n - 1];
 const readerVerses = verses.map((verse) => ({ ...verse, parts: splitFirstWord(verse.ar) }));
 const texts = trTexts(lang, s.n);
 const edition = lang === DEFAULT_LANG ? "id.indonesian" : `${translations[lang].edition} (${translations[lang].name})`;
@@ -95,6 +98,7 @@ const jsonLd = [breadcrumb, learning];
             {s.nameAr}
           </p>
         </div>
+        <p class="mt-1 text-muted"><bdi lang={meaningLang}>{meaning}</bdi></p>
 
         <p class="mt-4">
           {t(dict, "pages.surah.intro", { name: s.nameLatin, n: s.n, revelation, ayahs })}
@@ -139,7 +143,10 @@ const jsonLd = [breadcrumb, learning];
       </div>
 
       <section class="min-w-0" data-reader-section>
-        <h2 class="sub">{t(dict, "pages.surah.reader")}</h2>
+        <header>
+          <h2 class="sub">{t(dict, "pages.surah.reader")}</h2>
+          <p class="mt-1 text-muted"><bdi lang={meaningLang}>{meaning}</bdi></p>
+        </header>
         <fieldset class="reader-controls mt-4 rounded-md border border-rule px-3" data-reader-controls>
           <legend class="px-1 font-semibold">{t(dict, "pages.surah.memorization")}</legend>
           <div class="flex flex-wrap gap-x-4">

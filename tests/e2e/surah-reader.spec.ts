@@ -10,6 +10,29 @@ const surah = (n: string) =>
 test.describe("static reader", () => {
   test.use({ javaScriptEnabled: false });
 
+  for (const { prefix, lang, meaning } of [
+    { prefix: "", lang: "id", meaning: "Pembukaan" },
+    { prefix: "/en", lang: "en", meaning: "The Opening" },
+    { prefix: "/ar", lang: "en", meaning: "The Opening" },
+  ]) {
+    test(`shows the surah name meaning in the list, detail and reader at ${prefix || "/"}`, async ({ page }) => {
+      await page.goto(`${prefix}/surah`);
+      const link = page.locator(`a[href="${prefix}/surah/al-fatihah"]`);
+      const listMeaning = link.getByText(meaning, { exact: true });
+      await expect(listMeaning).toBeVisible();
+      await expect(listMeaning).toHaveAttribute("lang", lang);
+      await link.click();
+      const main = page.locator("main");
+      const meanings = main.getByText(meaning, { exact: true });
+      await expect(meanings).toHaveCount(2);
+      await expect(meanings.first()).toBeVisible();
+      await expect(meanings.first()).toHaveAttribute("lang", lang);
+      const readerMeaning = main.locator("[data-reader-section] header").getByText(meaning, { exact: true });
+      await expect(readerMeaning).toBeVisible();
+      await expect(readerMeaning).toHaveAttribute("lang", lang);
+    });
+  }
+
   test("An-Naba has 40 translated ayahs, the Basmalah and a working fragment without JS", async ({ page }) => {
     await page.goto("/surah/an-naba#ayah-12");
     await expect(page).toHaveTitle(/An-Naba/i);

@@ -59,6 +59,12 @@ Translations are provided through Tanzil and AlQuran.cloud for non-commercial us
 
 If you are a rights holder and want an edition removed or credited differently, write to halo@sambungayat.com.
 
+## Surah name meanings
+
+The English title glosses use the `englishNameTranslation` metadata from [AlQuran.cloud](https://api.alquran.cloud/v1/surah), as supplied with the Uthmani edition. See the [AlQuran.cloud terms](https://alquran.cloud/terms-and-conditions): the API is free to use and provided as-is, and translations and recitations retain their own copyright. The API terms do not state a separate license for the title metadata.
+
+The Indonesian title glosses in `data/surah-meanings-id.json` are draft adaptations informed by that metadata and by the Indonesian surah titles used in this project. These are surah title glosses, not translations of verses.
+
 ## Audio
 
 Recitations are streamed from [EveryAyah](https://everyayah.com). They are not part of this repository.
