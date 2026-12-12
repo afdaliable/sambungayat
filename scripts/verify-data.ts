@@ -24,6 +24,15 @@ check(index.length === 114, `expected 114 surahs, got ${index.length}`);
 check(new Set(index.map((m) => m.slug)).size === index.length, "slugs not unique");
 check(/^[a-z0-9-]+$/.test(index.map((m) => m.slug).join("-")), "slug not kebab-case ASCII");
 
+for (const lang of ["id", "en"]) {
+  const meanings = await load<string[]>(`meanings/${lang}.json`);
+  check(meanings.length === index.length, `${lang}: expected one meaning per surah`);
+  for (const { n } of index) {
+    const meaning = meanings[n - 1];
+    check(typeof meaning === "string" && !!meaning.trim(), `${lang}: empty meaning in surah ${n}`);
+  }
+}
+
 const surahs: SurahFile[] = [];
 for (let n = 1; n <= 114; n++)
   surahs.push(await load<SurahFile>(`surah/${String(n).padStart(3, "0")}.json`));
