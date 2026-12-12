@@ -19,7 +19,7 @@ import ReminderToggle from "./ReminderToggle";
 import { computeStreak } from "../../lib/streak";
 import { getDaily, recordDaily, type DailyRecord } from "../../lib/storage/daily";
 import { countQuiz, scoreBucket, track } from "../../lib/analytics";
-import { LEAVE_EVENT } from "../../lib/native/platform";
+import { isNative, LEAVE_EVENT } from "../../lib/native/platform";
 import { addHistory } from "../../lib/storage/history";
 import { recordMastery } from "../../lib/storage/mastery";
 import { applySettings, getSettings, useSettings } from "../../lib/storage/settings";
@@ -37,11 +37,14 @@ type State =
   | { phase: "playing"; quiz: Quiz; current: number; answers: Record<string, string> }
   | { phase: "result"; quiz: Quiz; answers: Record<string, string> };
 
+type ReaderReturn = Extract<State, { phase: "playing" | "result" }>;
+
 type Action =
   | { type: "setup" }
   | { type: "loading"; config: QuizConfig }
   | { type: "error"; config: QuizConfig }
   | { type: "ready"; quiz: Quiz }
+  | { type: "restore"; snapshot: ReaderReturn }
   | { type: "answer"; id: string; key: string }
   | { type: "next" };
 
@@ -55,6 +58,8 @@ function reducer(state: State, action: Action): State {
       return { phase: "error", config: action.config };
     case "ready":
       return { phase: "playing", quiz: action.quiz, current: 0, answers: {} };
+    case "restore":
+      return action.snapshot;
     case "answer":
       if (state.phase !== "playing" || state.answers[action.id] !== undefined) return state;
       return { ...state, answers: { ...state.answers, [action.id]: action.key } };
@@ -143,6 +148,25 @@ function QuizAppInner({ daily = false }: { daily?: boolean }) {
 
   const [dailyRec, setDailyRec] = useState<DailyRecord>();
 
+  const quizPath = useCallback(() => path("/kuis") + (isNative() ? ".html" : ""), [path]);
+
+  const rememberForReader = () => {
+    if (state.phase === "playing" || state.phase === "result") {
+      history.replaceState({ ...history.state, readerReturn: state }, "");
+    }
+  };
+
+  const restoreFromReader = useCallback(() => {
+    const snapshot = history.state?.readerReturn as ReaderReturn | undefined;
+    if (!snapshot) return false;
+    if (snapshot.phase === "result") {
+      saved.current = snapshot.quiz;
+      if (daily) setDailyRec(getDaily()[snapshot.quiz.config.seed.slice(0, 10)]);
+    }
+    dispatch({ type: "restore", snapshot });
+    return true;
+  }, [daily]);
+
   const start = useCallback(
     async (config: QuizConfig, mode: "push" | "replace" | "none") => {
       dispatch({ type: "loading", config });
@@ -152,9 +176,10 @@ function QuizAppInner({ daily = false }: { daily?: boolean }) {
         count: config.count,
         difficulty: config.difficulty,
       });
-      const url = `${path("/kuis")}?${encodeConfig(config)}`;
+      const url = `${quizPath()}?${encodeConfig(config)}`;
       if (mode === "push") history.pushState(null, "", url);
       else if (mode === "replace") history.replaceState(null, "", url);
+      else if (history.state?.readerReturn) history.replaceState(null, "");
       try {
         const data = await browserLoader.load(config.scope);
         setMeta({ index: data.index, juz: data.juz });
@@ -163,7 +188,7 @@ function QuizAppInner({ daily = false }: { daily?: boolean }) {
         dispatch({ type: "error", config });
       }
     },
-    [path],
+    [quizPath],
   );
 
   useEffect(() => {
@@ -172,6 +197,7 @@ function QuizAppInner({ daily = false }: { daily?: boolean }) {
       .loadMeta()
       .then(setMeta)
       .catch(() => dispatch({ type: "error", config: DEFAULT_CONFIG }));
+    if (restoreFromReader()) return;
     if (daily) {
       void start(dailyConfig(), "none");
       return;
@@ -180,12 +206,13 @@ function QuizAppInner({ daily = false }: { daily?: boolean }) {
     setInitial(config);
     if (fieldsValid) void start({ ...config, seed: config.seed || newSeed() }, "replace");
     else dispatch({ type: "setup" });
-  }, [start, daily]);
+  }, [start, daily, restoreFromReader]);
 
   // Browser/Android back: the URL is the source of truth (reload is avoided: it would 404 inside the app).
   useEffect(() => {
     if (daily) return;
     const onPop = () => {
+      if (restoreFromReader()) return;
       const { config, fieldsValid } = decodeConfig(location.search);
       if (fieldsValid) void start({ ...config, seed: config.seed || newSeed() }, "none");
       else {
@@ -195,7 +222,7 @@ function QuizAppInner({ daily = false }: { daily?: boolean }) {
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-  }, [start, daily]);
+  }, [start, daily, restoreFromReader]);
 
   // Persist once per finished quiz.
   useEffect(() => {
@@ -420,6 +447,7 @@ function QuizAppInner({ daily = false }: { daily?: boolean }) {
                   onAnswer={onAnswer}
                   onSkip={() => dispatch({ type: "answer", id: q.id, key: "skip" })}
                   onNext={() => dispatch({ type: "next" })}
+                  onRead={rememberForReader}
                 />
               </div>
             );
@@ -436,7 +464,9 @@ function QuizAppInner({ daily = false }: { daily?: boolean }) {
             quiz={state.quiz}
             answers={state.answers}
             index={meta.index}
+            juz={meta.juz}
             settings={settings}
+            onRead={rememberForReader}
             daily={
               daily
                 ? {
@@ -451,6 +481,7 @@ function QuizAppInner({ daily = false }: { daily?: boolean }) {
             onNew={() => start({ ...state.quiz.config, seed: newSeed() }, "push")}
             onRetryWrong={(questions) => {
               track("retry_wrong_start", { count: questions.length });
+              if (history.state?.readerReturn) history.replaceState(null, "");
               dispatch({
                 type: "ready",
                 quiz: { config: state.quiz.config, questions, reduced: false, retry: true },
@@ -458,7 +489,7 @@ function QuizAppInner({ daily = false }: { daily?: boolean }) {
             }}
             onSetup={() => {
               setInitial(state.quiz.config);
-              history.pushState(null, "", path("/kuis"));
+              history.pushState(null, "", quizPath());
               dispatch({ type: "setup" });
             }}
           />

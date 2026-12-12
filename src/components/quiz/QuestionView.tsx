@@ -4,6 +4,7 @@ import { audioUrl } from "@sambungayat/quiz-engine/reciters";
 import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import type { Question } from "@sambungayat/quiz-engine/quiz/types";
 import type { Settings } from "../../lib/storage/settings";
+import { answerReaderLink } from "../../lib/surahReaderLink";
 import AnswerTranslation from "./AnswerTranslation";
 import { answerAyahRef } from "@sambungayat/quiz-engine/quiz/answerRef";
 import AnswerAudio from "./AnswerAudio";
@@ -22,6 +23,7 @@ type Props = {
   onAnswer: (key: string) => void;
   onSkip: () => void;
   onNext: () => void;
+  onRead: () => void;
 };
 
 export default function QuestionView({
@@ -34,8 +36,9 @@ export default function QuestionView({
   onAnswer,
   onSkip,
   onNext,
+  onRead,
 }: Props) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [audioState, setAudioState] = useState<"initial" | "failed" | "retry">("initial");
   const audioFailed = audioState === "failed";
 
@@ -63,6 +66,7 @@ export default function QuestionView({
   // Ayah of the correct answer: encoded in the key ("s:a") for ayah options; otherwise the source ayah.
   const answerRef = answerAyahRef(q);
   const answerAudio = audioUrl(settings.reciter, answerRef.s, answerRef.a);
+  const readerLink = revealed && answer !== "skip" && answerReaderLink(lang, q, index);
 
   const stateOf = (key: string): OptionState => {
     if (!revealed) return "idle";
@@ -147,7 +151,16 @@ export default function QuestionView({
             {t("quiz.translation")}: <AnswerTranslation q={q} />
           </p>
         )}
-        {revealed && answer !== "skip" && <AnswerAudio src={answerAudio} />}
+        {revealed && answer !== "skip" && (
+          <div className="flex flex-wrap items-center gap-x-3">
+            <AnswerAudio src={answerAudio} />
+            {readerLink && (
+              <a className="lnk mt-2 inline-flex min-h-11 items-center text-sm" href={readerLink} onClick={onRead}>
+                {t("quiz.read_in_surah")}
+              </a>
+            )}
+          </div>
+        )}
       </div>
 
       {revealed && (
