@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 import { answerAll, firstQuestionText } from "./helpers";
 
 test("home -> Juz 30 quiz -> 10 answers -> result", async ({ page }) => {
@@ -213,13 +214,53 @@ test("result offers to retry only the wrong answers", async ({ page }) => {
 });
 
 test("daily result shows the day streak and exports a result image", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "canShare", { value: () => false });
+  });
   await page.goto("/harian");
   await expect(page.getByRole("region", { name: "Soal" })).toBeVisible();
   await answerAll(page, 10);
   await expect(page.getByText("Hari beruntun: 1 (terbaik 1)").first()).toBeVisible();
   const dl = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Bagikan gambar" }).click();
-  expect((await dl).suggestedFilename()).toBe("sambungayat-hasil.png");
+  await page.getByRole("button", { name: "Simpan sebagai gambar" }).click();
+  const download = await dl;
+  expect(download.suggestedFilename()).toBe("sambungayat-hasil.png");
+  const png = await readFile(await download.path());
+  expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+  expect(png.readUInt32BE(16)).toBe(1080);
+  expect(png.readUInt32BE(20)).toBe(1350);
+  await expect(page.getByText("Gambar disimpan.")).toBeVisible();
+});
+
+test("a result shares a real PNG file when file sharing is available", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "canShare", {
+      value: ({ files }: ShareData) => files?.[0]?.type === "image/png",
+    });
+    Object.defineProperty(navigator, "share", {
+      value: async ({ files }: ShareData) => {
+        const file = files?.[0];
+        if (!file || file.type !== "image/png") throw new Error("Missing PNG");
+        const bitmap = await createImageBitmap(file);
+        document.body.dataset.sharedImage = `${file.name}:${bitmap.width}x${bitmap.height}`;
+        bitmap.close();
+      },
+    });
+  });
+  await page.goto("/kuis?mode=tebak-surah&scope=juz:30&n=5&d=mudah&seed=image");
+  await answerAll(page, 5);
+  const loadedRenderer = () =>
+    page.evaluate(() =>
+      performance.getEntriesByType("resource").some((r) => /\/_astro\/shareCard\.[^/]+\.js$/.test(r.name)),
+    );
+  expect(await loadedRenderer()).toBe(false);
+  await page.getByRole("button", { name: "Simpan sebagai gambar" }).click();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-shared-image",
+    "sambungayat-hasil.png:1080x1350",
+  );
+  await expect(page.getByText("Dibagikan.", { exact: true })).toBeVisible();
+  expect(await loadedRenderer()).toBe(true);
 });
 
 test("home: 'pengaturan lengkap' opens the full setup in place and starts a quiz", async ({

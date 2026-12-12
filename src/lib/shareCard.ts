@@ -1,119 +1,185 @@
+import QRCode from "qrcode";
+import type { QuizConfig } from "@sambungayat/quiz-engine/quiz/types";
+import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
+import { SITE } from "../config/site";
+import type { Dict, Lang } from "./i18n/core";
 import { isNative } from "./native/platform";
+import { resultCardData } from "./resultCardData";
 
-export type CardData = {
-  site: string;
+type CardResult = {
   title: string;
+  mode: string;
   score: number;
   total: number;
   date: string;
-  /** Optional line under the date, e.g. the day streak. */
   extra?: string;
-  footer: string;
-  dir: "ltr" | "rtl";
 };
 
 const W = 1080;
 const H = 1350;
 const FONT = '"Sofia Sans Semi Condensed", system-ui, sans-serif';
+const FILENAME = "sambungayat-hasil.png";
+const PAPER = "#f6f0de";
+const CARD = "#fffcf2";
+const TEAL = "#0d5750";
+const STAMP = "#7a4a1e";
+const INK = "#1f2d2a";
 
-/** Result card as PNG: same paper, teal band and brown stamp as the site. */
-export async function renderCard(d: CardData): Promise<Blob> {
-  try {
-    await document.fonts.load(`700 80px ${FONT}`);
-  } catch {
-    /* system font is fine */
+async function renderCard(d: CardResult & ReturnType<typeof resultCardData>): Promise<Blob> {
+  const logo = new Image();
+  logo.src = "/brand/simbol-warna.svg";
+  await Promise.all([
+    logo.decode(),
+    document.fonts
+      .load(
+        `700 80px ${FONT}`,
+        [SITE.name, d.title, d.mode, d.scope, d.date, d.extra, d.callToAction].join(" "),
+      )
+      .catch(() => []),
+  ]);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas is unavailable");
+
+  const rtl = d.dir === "rtl";
+  const start = (offset: number) => (rtl ? W - offset : offset);
+  const box = (offset: number, width: number) => start(offset + (rtl ? width : 0));
+  const text = (
+    value: string,
+    y: number,
+    weight: number,
+    size: number,
+    color: string,
+    x = W / 2,
+    maxWidth = W - 160,
+  ) => {
+    ctx.fillStyle = color;
+    ctx.font = `${weight} ${size}px ${FONT}`;
+    const width = ctx.measureText(value).width;
+    if (width > maxWidth) ctx.font = `${weight} ${Math.floor((size * maxWidth) / width)}px ${FONT}`;
+    ctx.fillText(value, x, y);
+  };
+
+  ctx.direction = d.dir;
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "start";
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = TEAL;
+  ctx.fillRect(0, 0, W, 184);
+  ctx.fillStyle = CARD;
+  ctx.beginPath();
+  ctx.roundRect(box(80, 104), 40, 104, 104, 16);
+  ctx.fill();
+  ctx.drawImage(logo, box(96, 72), 56, 72, 72);
+  text(SITE.name, 94, 700, 72, PAPER, start(216), W - 296);
+
+  ctx.textAlign = "center";
+  text(d.title, 252, 700, 60, TEAL);
+  ctx.strokeStyle = STAMP;
+  for (const [radius, width] of [
+    [174, 12],
+    [154, 4],
+  ] as const) {
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.arc(W / 2, 485, radius, 0, Math.PI * 2);
+    ctx.stroke();
   }
-  const c = document.createElement("canvas");
-  c.width = W;
-  c.height = H;
-  const x = c.getContext("2d")!;
-  x.direction = d.dir;
-  x.textAlign = "center";
-  x.fillStyle = "#f6f0de";
-  x.fillRect(0, 0, W, H);
-  x.fillStyle = "#0d5750";
-  x.fillRect(0, 0, W, 220);
-  x.fillStyle = "#f6f0de";
-  x.font = `700 84px ${FONT}`;
-  x.fillText(d.site, W / 2, 140);
+  ctx.direction = "ltr";
+  text(`${d.score}/${d.total}`, 485, 800, 142, STAMP, W / 2, 280);
+  ctx.direction = d.dir;
 
-  x.fillStyle = "#0d5750";
-  x.font = `600 56px ${FONT}`;
-  x.fillText(d.title, W / 2, 400);
+  text(d.mode, 728, 700, 64, TEAL);
+  text(d.scope, 806, 600, 50, INK);
+  text(d.date, 879, 500, 44, INK);
+  if (d.extra) text(d.extra, 941, 600, 39, TEAL);
 
-  // Stamp ring
-  x.strokeStyle = "#7a4a1e";
-  x.fillStyle = "#7a4a1e";
-  x.lineWidth = 14;
-  x.beginPath();
-  x.arc(W / 2, 700, 230, 0, Math.PI * 2);
-  x.stroke();
-  x.lineWidth = 4;
-  x.beginPath();
-  x.arc(W / 2, 700, 208, 0, Math.PI * 2);
-  x.stroke();
-  x.font = `800 168px ${FONT}`;
-  x.fillText(`${d.score}/${d.total}`, W / 2, 760);
-
-  x.fillStyle = "#4a4a3f";
-  x.font = `500 48px ${FONT}`;
-  x.fillText(d.date, W / 2, 1010);
-  if (d.extra) {
-    x.fillStyle = "#0d5750";
-    x.font = `700 52px ${FONT}`;
-    x.fillText(d.extra, W / 2, 1090);
+  ctx.fillStyle = TEAL;
+  ctx.fillRect(0, 1004, W, 346);
+  const qr = QRCode.create(d.quizUrl).modules;
+  const scale = Math.floor(262 / (qr.size + 8));
+  const size = (qr.size + 8) * scale;
+  const left = box(80 + Math.floor((262 - size) / 2), size);
+  const top = 1004 + Math.floor((346 - size) / 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(left, top, size, size);
+  ctx.fillStyle = INK;
+  for (let row = 0; row < qr.size; row++) {
+    for (let col = 0; col < qr.size; col++) {
+      if (qr.get(row, col))
+        ctx.fillRect(left + (col + 4) * scale, top + (row + 4) * scale, scale, scale);
+    }
   }
-  x.fillStyle = "#0d5750";
-  x.fillRect(0, H - 130, W, 130);
-  x.fillStyle = "#f6f0de";
-  x.font = `600 50px ${FONT}`;
-  x.fillText(d.footer, W / 2, H - 52);
+  ctx.textAlign = "start";
+  text(d.callToAction, 1147, 700, 56, PAPER, start(382), W - 462);
+  text(new URL(SITE.url).hostname, 1214, 600, 42, PAPER, start(382), W - 462);
 
-  return new Promise((res, rej) =>
-    c.toBlob((b) => (b ? res(b) : rej(new Error("png"))), "image/png"),
-  );
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error("PNG encoding failed"))),
+      "image/png",
+    );
+  });
 }
 
-const toBase64 = (b: Blob) =>
-  new Promise<string>((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res(String(r.result).split(",")[1] ?? "");
-    r.onerror = () => rej(r.error);
-    r.readAsDataURL(b);
+const toBase64 = (blob: Blob) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1] ?? "");
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
   });
 
-/** Shares the card as an image. Falls back to a download where files cannot be shared. */
-export async function shareCard(d: CardData, text: string): Promise<"shared" | "saved" | "failed"> {
+export async function shareCard(
+  config: QuizConfig,
+  index: SurahMeta[],
+  lang: Lang,
+  dict: Dict,
+  result: CardResult,
+  text: string,
+): Promise<"shared" | "saved" | "canceled"> {
+  const blob = await renderCard({ ...result, ...resultCardData(config, index, lang, dict) });
+  const native = isNative();
   try {
-    const blob = await renderCard(d);
-    if (isNative()) {
+    if (native) {
       const [{ Filesystem, Directory }, { Share }] = await Promise.all([
         import("@capacitor/filesystem"),
         import("@capacitor/share"),
       ]);
       const { uri } = await Filesystem.writeFile({
-        path: "sambungayat-hasil.png",
+        path: FILENAME,
         data: await toBase64(blob),
         directory: Directory.Cache,
       });
       await Share.share({ text, files: [uri] });
       return "shared";
     }
-    const file = new File([blob], "sambungayat-hasil.png", { type: "image/png" });
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], text });
+    const files = [new File([blob], FILENAME, { type: "image/png" })];
+    if (navigator.share && navigator.canShare?.({ files })) {
+      await navigator.share({ files, text });
       return "shared";
     }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-    return "saved";
-  } catch (err) {
-    // Dismissed share sheet is not an error worth reporting.
-    if ((err as { name?: string }).name === "AbortError" || /cancel/i.test(String(err)))
-      return "failed";
-    return "failed";
+  } catch (error) {
+    if (
+      (error as { name?: string }).name === "AbortError" ||
+      /share canceled/i.test(String(error))
+    ) {
+      return "canceled";
+    }
+    if (native) throw error;
   }
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = FILENAME;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  return "saved";
 }

@@ -10,7 +10,6 @@ import type { Question, Quiz } from "@sambungayat/quiz-engine/quiz/types";
 import { shareLinks } from "../../lib/shareLinks";
 import { recapTag } from "../../lib/recap";
 import { shareText } from "../../lib/share";
-import { shareCard } from "../../lib/shareCard";
 import { computeStreak } from "../../lib/streak";
 import { getDaily } from "../../lib/storage/daily";
 import { jakartaDate } from "@sambungayat/quiz-engine/quiz/daily";
@@ -55,7 +54,7 @@ export default function ResultView({
   onSetup,
   daily,
 }: Props) {
-  const { t, tp, path, lang } = useI18n();
+  const { t, tp, path, lang, dict } = useI18n();
   const modeTitle = modeText(t, quiz.config.mode, "title");
   const message = (pct: number) =>
     t(
@@ -68,6 +67,7 @@ export default function ResultView({
             : "quiz.msg.0",
     );
   const [shareMsg, setShareMsg] = useState("");
+  const [sharingImage, setSharingImage] = useState(false);
   const [student, setStudent] = useState(() => readJson<string>("student", ""));
   const skipped = quiz.questions.filter((q) => answers[q.id] === "skip").length;
   const total = quiz.questions.length - skipped;
@@ -100,28 +100,39 @@ export default function ResultView({
 
   const shareImage = async () => {
     track("share_click", { where: "result_image" });
-    const st = daily ? computeStreak(Object.keys(getDaily()), jakartaDate()) : undefined;
-    const r = await shareCard(
-      {
-        site: SITE.name,
-        title: daily ? t("quiz.daily.title") : modeTitle,
-        score,
-        total,
-        date: stampDate,
-        extra:
-          st && st.current > 0
-            ? t("quiz.daily.streak", { n: st.current, best: st.best })
-            : undefined,
-        footer: "sambungayat.com",
-        dir: LANGS[lang].dir,
-      },
-      daily
-        ? dailyShareText(daily.date, score, total)
-        : t("quiz.share_text", { mode: modeTitle, score, total }),
-    );
-    setShareMsg(
-      r === "saved" ? t("quiz.share.image_saved") : r === "failed" ? "" : t("quiz.share.done"),
-    );
+    setShareMsg("");
+    setSharingImage(true);
+    try {
+      const { shareCard } = await import("../../lib/shareCard");
+      const st = daily ? computeStreak(Object.keys(getDaily()), jakartaDate()) : undefined;
+      const r = await shareCard(
+        quiz.config,
+        index,
+        lang,
+        dict,
+        {
+          title: daily ? t("quiz.daily.title") : t("quiz.result_heading"),
+          mode: modeTitle,
+          score,
+          total,
+          date: stampDate,
+          extra:
+            st && st.current > 0
+              ? t("quiz.daily.streak", { n: st.current, best: st.best })
+              : undefined,
+        },
+        daily
+          ? dailyShareText(daily.date, score, total)
+          : t("quiz.share_text", { mode: modeTitle, score, total }),
+      );
+      if (r !== "canceled") {
+        setShareMsg(r === "saved" ? t("quiz.share.image_saved") : t("quiz.share.done"));
+      }
+    } catch {
+      setShareMsg(t("quiz.share.failed"));
+    } finally {
+      setSharingImage(false);
+    }
   };
 
   const sendToTeacher = async () => {
@@ -203,9 +214,6 @@ export default function ResultView({
             <button type="button" onClick={share} className="btn-quiet">
               {t("quiz.share")}
             </button>
-            <button type="button" onClick={shareImage} className="btn-quiet col-span-2">
-              {t("quiz.share.image")}
-            </button>
             <button type="button" onClick={onSetup} className="btn-quiet">
               {t("quiz.change_settings")}
             </button>
@@ -215,6 +223,16 @@ export default function ResultView({
               </a>
             )}
           </div>
+          {!quiz.retry && (
+            <button
+              type="button"
+              onClick={shareImage}
+              disabled={sharingImage}
+              className="btn-quiet mt-2 w-full"
+            >
+              {t("quiz.share.image")}
+            </button>
+          )}
           {!daily && (
             <details className="mt-5 border-y border-line">
               <summary className="font-semibold">{t("quiz.teacher.summary")}</summary>
