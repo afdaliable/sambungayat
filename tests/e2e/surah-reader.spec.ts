@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { audioUrl } from "@sambungayat/quiz-engine/reciters";
 import type { SurahFile } from "@sambungayat/quiz-engine/quran/types";
 import { expect, test } from "@playwright/test";
+import { AUDIO_CACHE } from "../../src/lib/audioCache";
 
 const surah = (n: string) =>
   JSON.parse(readFileSync(`public/data/v1/surah/${n}.json`, "utf8")) as SurahFile;
@@ -45,7 +46,7 @@ test.describe("static reader", () => {
   });
 });
 
-test("reader fetches the selected reciter on demand and resets quietly on failure", async ({ page }) => {
+test("reader fetches the selected reciter on demand and stops a failed loop", async ({ page }) => {
   const reciter = "Husary_128kbps";
   const url = audioUrl(reciter, 78, 12);
   await page.addInitScript((id) => localStorage.setItem("sa:v1:settings", JSON.stringify({ reciter: id })), reciter);
@@ -58,10 +59,76 @@ test("reader fetches the selected reciter on demand and resets quietly on failur
   const button = page.locator("#ayah-12").getByRole("button", { name: "Putar audio ayat 12" });
   await expect(button).toBeVisible();
   expect(requests).toEqual([]);
+  await page.locator("#ayah-12").getByRole("combobox", { name: "Pemutaran" }).selectOption("loop");
   await button.click();
   await expect.poll(() => requests).toEqual([url]);
+  await expect(page.getByRole("status").filter({ hasText: "Audio tidak dapat diputar." })).toHaveCount(1);
+  await expect(page.getByText(/^Audio tidak dapat diputar/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Hentikan audio" })).toBeHidden();
   await expect(button).toHaveAttribute("aria-pressed", "false");
   await expect(button).toBeEnabled();
+});
+
+test("reader repeats and advances through downloaded audio offline", async ({ page, context }) => {
+  await page.goto("/");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.goto("/en/surah/an-nas");
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+
+  const wav = Buffer.alloc(44 + 2400, 128);
+  wav.write("RIFF", 0);
+  wav.writeUInt32LE(wav.length - 8, 4);
+  wav.write("WAVEfmt ", 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(8000, 24);
+  wav.writeUInt32LE(8000, 28);
+  wav.writeUInt16LE(1, 32);
+  wav.writeUInt16LE(8, 34);
+  wav.write("data", 36);
+  wav.writeUInt32LE(wav.length - 44, 40);
+  const reciter = "Husary_128kbps";
+  const urls = [5, 6].map((ayah) => audioUrl(reciter, 114, ayah));
+  await page.evaluate(async ({ wav, urls, reciter, cacheName }) => {
+    localStorage.setItem("sa:v1:settings", JSON.stringify({ reciter }));
+    const cache = await caches.open(cacheName);
+    for (const url of urls) {
+      await cache.put(url, new Response(Uint8Array.from(atob(wav), (c) => c.charCodeAt(0)), {
+        headers: { "Content-Type": "audio/wav" },
+      }));
+    }
+    const reader = document.querySelector<HTMLElement>("[data-reader-section]")!;
+    const audio = reader.querySelector("audio")!;
+    audio.addEventListener("ended", () => {
+      reader.dataset.ended = (reader.dataset.ended ?? "") + new URL(audio.src).pathname.slice(-7, -4) + " ";
+    }, { capture: true });
+  }, { wav: wav.toString("base64"), urls, reciter, cacheName: AUDIO_CACHE });
+  await context.setOffline(true);
+  expect(await page.evaluate(async (url) => (await fetch(url, { headers: { Range: "bytes=0-43" } })).status, urls[0]!)).toBe(206);
+
+  const section = page.locator("[data-reader-section]");
+  const fifth = page.locator("#ayah-5");
+  const sixth = page.locator("#ayah-6");
+  const mode = fifth.getByRole("combobox", { name: "Playback", exact: true });
+  const gap = fifth.getByRole("combobox", { name: "Pause between plays" });
+  const play = fifth.getByRole("button", { name: "Play ayah 5" });
+  await expect(section.locator("audio")).toHaveCount(1);
+  await mode.selectOption("3");
+  await play.press("Enter");
+  await expect(section).toHaveAttribute("data-ended", "005 005 005 ");
+  await expect(play).toHaveAttribute("aria-pressed", "false");
+
+  await mode.selectOption("continuous");
+  await gap.selectOption("1");
+  await play.click();
+  await expect(fifth).toHaveAttribute("data-audio-current", "");
+  await expect(section).toHaveAttribute("data-ended", "005 005 005 005 ");
+  await expect(fifth).toHaveAttribute("data-audio-current", "");
+  await expect(sixth).toBeInViewport();
+  await expect(section).toHaveAttribute("data-ended", "005 005 005 005 006 ");
+  await expect(sixth.getByRole("button", { name: "Play ayah 6" })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("button", { name: "Stop audio" })).toBeHidden();
 });
 
 test("short surah can hide and reveal a single ayah via keyboard without shifting the row", async ({ page }) => {
