@@ -22,6 +22,36 @@ test("keyboard digit answers and reveals", async ({ page }) => {
   }).toPass({ timeout: 15_000 });
 });
 
+for (const lang of ["ar", "ur"]) {
+  test(`${lang}: the answered question and review use Arabic surah names at 360px`, async ({ page }) => {
+    const index = JSON.parse(await readFile("public/data/v1/index.json", "utf8"));
+    const { nameAr, nameLatin } = index[87];
+    const name = nameAr.split(" ").slice(1).join(" ");
+    const checkWidth = async () =>
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+
+    await page.setViewportSize({ width: 360, height: 760 });
+    await page.goto(`/${lang}/kuis?mode=sambung&scope=surah:88&n=5&d=mudah&seed=surah-label`);
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    const question = page.getByRole("region").filter({ has: page.locator(".opt") });
+    const context = question.locator(".sheet p.num");
+    const first = question.locator(".opt").first();
+    for (let i = 0; i < 5; i++) {
+      await first.click();
+      await expect(first).toBeDisabled();
+      await expect(context).toContainText(name);
+      await expect(context).not.toContainText(nameLatin);
+      await checkWidth();
+      await page.keyboard.press("Enter");
+    }
+
+    const review = page.locator("section[aria-labelledby=review-title]");
+    await expect(review.locator("li p.num").first()).toContainText(name);
+    await expect(review).not.toContainText(nameLatin);
+    await checkWidth();
+  });
+}
+
 test("Lanjut moves focus to the new question heading", async ({ page }) => {
   await page.goto("/kuis?mode=tebak-surah&scope=juz:30&n=5&d=mudah&seed=fokus");
   await answerAll(page, 1);

@@ -4,6 +4,7 @@ import { audioUrl } from "@sambungayat/quiz-engine/reciters";
 import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import type { Question } from "@sambungayat/quiz-engine/quiz/types";
 import type { Settings } from "../../lib/storage/settings";
+import { surahDisplayName } from "../../lib/quran/surahDisplayName";
 import { answerReaderLink } from "../../lib/surahReaderLink";
 import AnswerTranslation from "./AnswerTranslation";
 import { answerAyahRef } from "@sambungayat/quiz-engine/quiz/answerRef";
@@ -60,7 +61,8 @@ export default function QuestionView({
   }, [q, revealed, audioFailed, onAnswer]);
 
   const nextRef = (el: HTMLButtonElement | null) => el?.focus();
-  const surahName = q.prompt.ayahRef ? index[q.prompt.ayahRef.s - 1]?.nameLatin : undefined;
+  const surah = q.prompt.ayahRef ? index[q.prompt.ayahRef.s - 1] : undefined;
+  const surahName = surah && surahDisplayName(surah, lang);
   const showContext = settings.showContext && q.mode === "sambung" && surahName && q.prompt.ayahRef;
 
   // Ayah of the correct answer: encoded in the key ("s:a") for ayah options; otherwise the source ayah.

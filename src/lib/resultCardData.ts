@@ -3,9 +3,9 @@ import { encodeConfig } from "@sambungayat/quiz-engine/quiz/url";
 import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import { SITE } from "../config/site";
 import { LANGS, localePath, t, tp, type Dict, type Lang } from "./i18n/core";
+import { surahDisplayName } from "./quran/surahDisplayName";
 
 const isolate = (text: string) => `\u2068${text}\u2069`;
-const ARABIC_SURAH_PREFIX = "\u0633\u064f\u0648\u0631\u064e\u0629\u064f ";
 
 function scopeText(scope: Scope, index: SurahMeta[], lang: Lang, dict: Dict) {
   const locale = LANGS[lang].locale;
@@ -15,10 +15,7 @@ function scopeText(scope: Scope, index: SurahMeta[], lang: Lang, dict: Dict) {
   const name = (n: number) => {
     const surah = index[n - 1];
     if (!surah) return isolate(number(n));
-    const arabic = surah.nameAr.startsWith(ARABIC_SURAH_PREFIX)
-      ? surah.nameAr.slice(ARABIC_SURAH_PREFIX.length)
-      : surah.nameAr;
-    return isolate(LANGS[lang].dir === "rtl" ? arabic : surah.nameLatin);
+    return isolate(surahDisplayName(surah, lang));
   };
 
   switch (scope.kind) {

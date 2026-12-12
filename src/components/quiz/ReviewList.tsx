@@ -5,6 +5,7 @@ import { audioUrl } from "@sambungayat/quiz-engine/reciters";
 import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import type { Question } from "@sambungayat/quiz-engine/quiz/types";
 import type { Settings } from "../../lib/storage/settings";
+import { surahDisplayName } from "../../lib/quran/surahDisplayName";
 import { answerReaderLink } from "../../lib/surahReaderLink";
 import AnswerAudio from "./AnswerAudio";
 import AyahText from "./AyahText";
@@ -36,13 +37,14 @@ export default function ReviewList({ questions, answers, index, settings, onRead
           const mine = q.options.find((o) => o.key === answers[q.id]);
           const right = q.options.find((o) => o.key === q.correctKey);
           const { s, a } = q.source;
+          const surah = index[s - 1];
           const answerAyah = answerAyahRef(q);
           const readerLink = answerReaderLink(lang, q, index);
           return (
             <li key={q.id} className="grid gap-x-10 gap-y-3 py-5 lg:grid-cols-2">
               <div>
               <p className="num text-sm font-semibold text-muted">
-                {t("quiz.context", { surah: index[s - 1]?.nameLatin ?? "", ayah: a })}
+                {t("quiz.context", { surah: surah ? surahDisplayName(surah, lang) : "", ayah: a })}
               </p>
               {q.mode !== "tebak-audio" && (
                 <AyahText
