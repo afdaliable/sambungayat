@@ -18,6 +18,26 @@ test("after first visit the Juz 30 quiz works offline", async ({ page, context }
   await expect(page.getByLabel(/^Skor \d+ dari 10$/)).toBeVisible();
 });
 
+test("offline reader opens a visited surah and falls back for an uncached surah", async ({ page, context }) => {
+  await page.goto("/");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await page.goto("/surah/an-naba");
+  await expect(page.locator("[data-reader] > li")).toHaveCount(40);
+  await expect.poll(() => page.evaluate(async () => {
+    const cache = await caches.open("pages");
+    return !!(await cache.match("/surah/an-naba"));
+  })).toBe(true);
+
+  await page.goto("/");
+  await context.setOffline(true);
+  await page.goto("/surah/an-naba#ayah-12");
+  await expect(page.locator("#ayah-12:target")).toBeInViewport();
+  await page.goto("/surah/an-naziat");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/offline/i);
+});
+
 test("an audio quiz plays a saved recitation through the service worker offline", async ({
   page,
   context,

@@ -107,7 +107,9 @@ Example: [`/kuis?mode=sambung&scope=juz:30&n=10&d=mudah&seed=contoh`](https://sa
 
 **Web offline.** [`astro.config.mjs`](../astro.config.mjs) configures Workbox. The precache includes the Indonesian quiz shell, shared assets, and Quran data for surahs 077–114 (077 is Juz 30's required neighbor). Navigations outside the precache use a network-first cache and, when available, a localized offline fallback. Other surahs/translations can be cached after use. After an online visit, the layout also tries to cache the current non-Indonesian locale's home, quiz, offline page and Juz 30 translations, unless Data Saver is on. A first-ever offline visit and arbitrary uncached scopes are not supported.
 
-**Offline audio.** Audio is not precached. Explicit web downloads use the `sa-audio` Cache API store, served by the service worker with Range support. Android downloads use app storage; the player resolves a saved file before falling back to EveryAyah. Download audio for the chosen reciter and scope before testing offline playback.
+**Offline reader.** The surah reader renders Arabic and the selected language's translation into static HTML. Reader pages are not precached, including the Indonesian pages for surahs 077–114; only their quiz data is precached. Previously visited reader pages may be available via the network-first page cache. An uncached reader page shows the existing `/offline` fallback (localized when available).
+
+**Offline audio.** Audio is not precached. Explicit web downloads use the `sa-audio` Cache API store, served by the service worker with Range support. Android downloads use app storage; the quiz player resolves a saved file before falling back to EveryAyah. Reader playback requests EveryAyah and fails quietly if the audio is unavailable. Download audio for the chosen reciter and scope before testing offline quiz playback.
 
 ## 6. Web deployment and API
 
