@@ -159,6 +159,13 @@ describe("web AudioStore", () => {
 });
 
 describe("parseAudioUrl", () => {
+  it("supports Al-Sudais audio URLs", () => {
+    const reciter = "Abdurrahmaan_As-Sudais_192kbps";
+    const url = "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/002286.mp3";
+    expect(audioUrl(reciter, 2, 286)).toBe(url);
+    expect(parseAudioUrl(url)).toEqual({ reciter, s: 2, a: 286 });
+  });
+
   it("inverts audioUrl and rejects anything else", () => {
     expect(parseAudioUrl(audioUrl("Husary_128kbps", 83, 15))).toEqual({
       reciter: "Husary_128kbps",
