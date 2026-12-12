@@ -5,6 +5,7 @@ import { audioUrl } from "@sambungayat/quiz-engine/reciters";
 import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import type { Question } from "@sambungayat/quiz-engine/quiz/types";
 import type { Settings } from "../../lib/storage/settings";
+import { answerReaderLink } from "../../lib/surahReaderLink";
 import AnswerAudio from "./AnswerAudio";
 import AyahText from "./AyahText";
 import { OptionLabelView } from "./OptionButton";
@@ -14,10 +15,11 @@ type Props = {
   answers: Record<string, string>;
   index: SurahMeta[];
   settings: Settings;
+  onRead: () => void;
 };
 
-export default function ReviewList({ questions, answers, index, settings }: Props) {
-  const { t } = useI18n();
+export default function ReviewList({ questions, answers, index, settings, onRead }: Props) {
+  const { t, lang } = useI18n();
   const wrong = questions.filter(
     (q) =>
       answers[q.id] !== undefined && answers[q.id] !== "skip" && answers[q.id] !== q.correctKey,
@@ -35,6 +37,7 @@ export default function ReviewList({ questions, answers, index, settings }: Prop
           const right = q.options.find((o) => o.key === q.correctKey);
           const { s, a } = q.source;
           const answerAyah = answerAyahRef(q);
+          const readerLink = answerReaderLink(lang, q, index);
           return (
             <li key={q.id} className="grid gap-x-10 gap-y-3 py-5 lg:grid-cols-2">
               <div>
@@ -59,14 +62,11 @@ export default function ReviewList({ questions, answers, index, settings }: Prop
               <p className="mt-2 text-sm text-muted">
                 {t("quiz.translation")}: <AnswerTranslation q={q} />
               </p>
-              <a
-                className="lnk mt-1 inline-flex min-h-11 items-center text-sm"
-                href={`https://quran.com/${s}/${a}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("quiz.review.read")}
-              </a>
+              {readerLink && (
+                <a className="btn-quiet mt-2 min-h-11 px-4 text-sm" href={readerLink} onClick={onRead}>
+                  {t("quiz.read_in_surah")}
+                </a>
+              )}
               </div>
             </li>
           );

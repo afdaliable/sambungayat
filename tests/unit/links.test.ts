@@ -2,9 +2,36 @@ import { describe, expect, it } from "vitest";
 import { toAppPath } from "../../src/lib/native/links";
 import { generateQuiz } from "@sambungayat/quiz-engine/quiz/engine";
 import { decodeConfig } from "@sambungayat/quiz-engine/quiz/url";
+import type { Question, QuizMode } from "@sambungayat/quiz-engine/quiz/types";
+import { answerReaderLink, surahReaderLink } from "../../src/lib/surahReaderLink";
 import { loadAll } from "./helpers";
 
 const Q = "?mode=sambung&scope=juz:30&n=5&d=mudah&seed=t1";
+
+describe("quiz reader links", () => {
+  const index = [{ slug: "al-fatihah" }, { slug: "al-baqarah" }];
+  const cases: [QuizMode, string, string][] = [
+    ["sambung", "2:1", "/surah/al-baqarah#ayah-1"],
+    ["sebelum", "1:6", "/surah/al-fatihah#ayah-6"],
+    ["lengkapi", "1:1", "/surah/al-fatihah#ayah-7"],
+    ["tebak-audio", "1:7", "/surah/al-fatihah#ayah-7"],
+    ["tebak-surah", "1", "/surah/al-fatihah#ayah-7"],
+    ["tebak-juz", "1", "/surah/al-fatihah#ayah-7"],
+  ];
+
+  it.each(cases)("%s links to the correct ayah or the prompt", (mode, correctKey, href) => {
+    const source = { s: 1, a: 7 };
+    const q: Question = {
+      id: mode, mode, correctKey, source, prompt: { ayahRef: source }, options: [], answerTranslation: "",
+    };
+    expect(answerReaderLink("id", q, index)).toBe(href);
+    expect(answerReaderLink("ar", q, index)).toBe(`/ar${href}`);
+  });
+
+  it("can open the full surah in the quiz language", () => {
+    expect(surahReaderLink("en", "al-baqarah")).toBe("/en/surah/al-baqarah");
+  });
+});
 
 describe("toAppPath (A2)", () => {
   it("maps pages to the bundled .html file and keeps query and hash", () => {

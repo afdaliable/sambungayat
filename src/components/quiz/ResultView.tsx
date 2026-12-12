@@ -4,7 +4,8 @@ import { useI18n } from "../../lib/i18n/react";
 import { SITE } from "../../config/site";
 import { useState, type ReactNode } from "react";
 import { dailyShareText } from "@sambungayat/quiz-engine/quiz/daily";
-import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
+import { scopeSurahs } from "@sambungayat/quiz-engine/quran/scope";
+import type { JuzMeta, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import type { Question, Quiz } from "@sambungayat/quiz-engine/quiz/types";
 import { shareLinks } from "../../lib/shareLinks";
 import { recapTag } from "../../lib/recap";
@@ -15,6 +16,7 @@ import { getDaily } from "../../lib/storage/daily";
 import { jakartaDate } from "@sambungayat/quiz-engine/quiz/daily";
 import { readJson, writeJson } from "../../lib/storage";
 import type { Settings } from "../../lib/storage/settings";
+import { surahReaderLink } from "../../lib/surahReaderLink";
 import ParafStrip from "./ParafStrip";
 import { modeText } from "./QuizSetup";
 import ReviewList from "./ReviewList";
@@ -23,7 +25,9 @@ type Props = {
   quiz: Quiz;
   answers: Record<string, string>;
   index: SurahMeta[];
+  juz: JuzMeta[];
   settings: Settings;
+  onRead: () => void;
   onRepeat: () => void;
   onNew: () => void;
   /** Starts a practice round with only the questions answered wrong (in memory, not a shareable link). */
@@ -42,7 +46,9 @@ export default function ResultView({
   quiz,
   answers,
   index,
+  juz,
   settings,
+  onRead,
   onRepeat,
   onNew,
   onRetryWrong,
@@ -71,6 +77,8 @@ export default function ResultView({
       answers[q.id] !== undefined && answers[q.id] !== "skip" && answers[q.id] !== q.correctKey,
   );
   const pct = total ? Math.round((score / total) * 100) : 0;
+  const surahs = scopeSurahs(quiz.config.scope, juz);
+  const scopeSurah = surahs.length === 1 ? index[surahs[0]! - 1] : undefined;
 
   const share = async () => {
     track("share_click", { where: "result" });
@@ -201,6 +209,11 @@ export default function ResultView({
             <button type="button" onClick={onSetup} className="btn-quiet">
               {t("quiz.change_settings")}
             </button>
+            {scopeSurah && (
+              <a className="btn-quiet" href={surahReaderLink(lang, scopeSurah.slug)} onClick={onRead}>
+                {t("quiz.review.read")}
+              </a>
+            )}
           </div>
           {!daily && (
             <details className="mt-5 border-y border-line">
@@ -254,7 +267,7 @@ export default function ResultView({
         </div>
       </div>
 
-      <ReviewList questions={quiz.questions} answers={answers} index={index} settings={settings} />
+      <ReviewList questions={quiz.questions} answers={answers} index={index} settings={settings} onRead={onRead} />
     </div>
   );
 }
