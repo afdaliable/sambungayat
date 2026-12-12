@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
+import ts from "typescript";
 
 const DIST = "dist";
 const BUDGET_GZIP_BYTES = 120 * 1024;
@@ -72,7 +73,7 @@ console.log(
   `postbuild: _headers longest line ${longest} chars; CSP has ${hashes.size} inline script hashes`,
 );
 
-// 2. JS budget: every script a quiz page loads (modulepreload + module imports of its island chunks), per language.
+// 2. Initial JS budget: HTML entrypoints and their static imports. On-demand import() chunks are not loaded at startup.
 for (const page of ["kuis.html", ...PREFIXED_LANGS.map((l) => `${l}/kuis.html`)]) {
   const html = await readFile(join(DIST, page), "utf8");
   const seen = new Set<string>();
@@ -82,7 +83,14 @@ for (const page of ["kuis.html", ...PREFIXED_LANGS.map((l) => `${l}/kuis.html`)]
     if (seen.has(url)) continue;
     seen.add(url);
     const src = await readFile(join(DIST, url), "utf8");
-    for (const m of src.matchAll(/["'`]\.\/([^"'`]+\.js)["'`]/g)) queue.push(`/_astro/${m[1]}`);
+    const { statements } = ts.createSourceFile(url, src, ts.ScriptTarget.Latest);
+    for (const stmt of statements) {
+      if (!ts.isImportDeclaration(stmt) && !ts.isExportDeclaration(stmt)) continue;
+      const specifier = stmt.moduleSpecifier;
+      if (specifier && ts.isStringLiteral(specifier) && /^\.\/.*\.js$/.test(specifier.text)) {
+        queue.push(`/_astro/${specifier.text.slice(2)}`);
+      }
+    }
   }
   let total = 0;
   for (const url of seen) total += gzipSync(await readFile(join(DIST, url))).length;
