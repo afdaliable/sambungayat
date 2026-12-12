@@ -80,20 +80,27 @@ const q = (mode: string) => localePath(lang, `/kuis?mode=${mode}&scope=juz:${j.j
       <section>
         <h2 class="sub">{t(dict, "pages.juz.surahsHeading")}</h2>
         <ul class="rows mt-4">
-          {list.map((s) => (
-            <li>
-              <a
-                href={localePath(lang, `/surah/${s.slug}`)}
-                class="group flex min-h-14 items-center gap-3 py-1.5 no-underline"
-              >
-                <span class="num w-8 shrink-0 text-muted">{s.n}</span>
-                <span class="min-w-0 flex-1 font-semibold group-hover:text-accent group-hover:underline">{s.nameLatin}</span>
-                <span lang="ar" dir="rtl" class="font-arabic shrink-0 text-2xl">
-                  {s.nameAr}
-                </span>
-              </a>
-            </li>
-          ))}
+          {list.map((s) => {
+            const from = s.n === j.start.s ? j.start.a : 1;
+            const to = s.n === j.end.s ? j.end.a : s.ayahCount;
+            return (
+              <li>
+                <a
+                  href={localePath(lang, `/surah/${s.slug}#ayah-${from}`)}
+                  class="group flex min-h-14 items-center gap-3 py-1.5 no-underline"
+                >
+                  <span class="num w-8 shrink-0 text-muted">{s.n}</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-semibold group-hover:text-accent group-hover:underline">{s.nameLatin}</span>
+                    <span class="block text-sm text-muted">{t(dict, "pages.surah.ayah", { n: from === to ? from : `${from}\u2013${to}` })}</span>
+                  </span>
+                  <span lang="ar" dir="rtl" class="font-arabic shrink-0 text-2xl">
+                    {s.nameAr}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </div>

@@ -135,6 +135,16 @@ test("no horizontal overflow at 360px in the longest-label languages", async ({ 
       expect(sw, `/${lang}${path}`).toBeLessThanOrEqual(cw);
     }
   }
+  for (const prefix of ["", "/en", "/ms", "/tr", "/fr", "/es", "/de", "/ru", "/bn", "/hi", "/ar", "/ur"]) {
+    for (const path of ["/surah/al-baqarah", "/juz/2"]) {
+      await page.goto(prefix + path);
+      const [sw, cw] = await page.evaluate(() => [
+        document.documentElement.scrollWidth,
+        document.documentElement.clientWidth,
+      ]);
+      expect(sw, prefix + path).toBeLessThanOrEqual(cw);
+    }
+  }
 });
 
 for (const lang of ["ar", "ur"]) {

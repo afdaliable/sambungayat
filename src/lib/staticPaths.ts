@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { JuzMeta, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
+import type { JuzMeta, SurahFile, SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import { PREFIXED_LANGS, type Lang } from "./i18n";
 
 /** Reads the built data at build time, so `npm run data:build` must run first. */
@@ -8,14 +8,20 @@ const readJson = <T>(file: string) =>
 
 export function surahPaths() {
   const all = readJson<SurahMeta[]>("index.json");
+  const surahs = all.map((s) =>
+    readJson<SurahFile>(`surah/${String(s.n).padStart(3, "0")}.json`),
+  );
+  const basmalah = surahs[0]!.ayahs[0]!.ar;
   return all.map((s, i) => {
-    // First ayahs, taken from the built data (never typed by hand).
-    const file = readJson<{ ayahs: { a: number; ar: string; id: string }[] }>(
-      `surah/${String(s.n).padStart(3, "0")}.json`,
-    );
     return {
       slug: s.slug,
-      props: { s, prev: all[i - 1], next: all[i + 1], sample: file.ayahs.slice(0, 3) },
+      props: {
+        s,
+        prev: all[i - 1],
+        next: all[i + 1],
+        verses: surahs[i]!.ayahs,
+        basmalah: s.hasBasmalah ? basmalah : undefined,
+      },
     };
   });
 }

@@ -5,17 +5,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ShareBar from "../components/ui/ShareBar.astro";
 import { SITE } from "../config/site";
 import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
+import translations from "../../data/translations.json";
 
 interface Props {
   lang?: Lang;
   s: SurahMeta;
   prev?: SurahMeta;
   next?: SurahMeta;
-  sample: { a: number; ar: string; id: string }[];
+  verses: { a: number; ar: string; id: string }[];
+  basmalah?: string;
 }
-const { s, prev, next, sample, lang = DEFAULT_LANG } = Astro.props;
-const sampleTr = trTexts(lang, s.n);
-const dict = getDict(lang, ["pages"]);
+const { s, prev, next, verses, basmalah, lang = DEFAULT_LANG } = Astro.props;
+const texts = trTexts(lang, s.n);
+const edition = lang === DEFAULT_LANG ? "id.indonesian" : `${translations[lang].edition} (${translations[lang].name})`;
+const dict = getDict(lang, ["pages", "about"]);
 const juzText =
   s.juz.length > 1
     ? t(dict, "pages.juzText.range", { from: s.juz[0]!, to: s.juz[s.juz.length - 1]! })
@@ -59,7 +62,7 @@ const breadcrumb = {
 const jsonLd = [breadcrumb, learning];
 ---
 
-<BaseLayout lang={lang} title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout lang={lang} title={title} description={description} jsonLd={jsonLd} preloadFont>
   <main id="main" class="wrap py-6 lg:py-10">
     <nav aria-label={t(dict, "pages.breadcrumb.label")} class="text-sm text-muted">
       <a class="lnk" href={localePath(lang, "/surah")}>
@@ -118,20 +121,38 @@ const jsonLd = [breadcrumb, learning];
         />
       </div>
 
-      <section>
-        <h2 class="sub">{t(dict, "pages.surah.opening")}</h2>
-        <ol class="rows mt-4">
-          {sample.map((x) => (
-            <li class="py-4">
-              <p lang="ar" dir="rtl" class="ayah">
+      <section class="min-w-0">
+        <h2 class="sub">{t(dict, "pages.surah.reader")}</h2>
+        {basmalah && <p lang="ar" dir="rtl" class="ayah mt-4 text-center" data-basmalah>{basmalah}</p>}
+        <ol class="rows mt-4" role="list" data-reader={s.n}>
+          {verses.map((x) => (
+            <li id={`ayah-${x.a}`} class="reader-ayah scroll-mbs-4 px-2 py-4">
+              <div class="flex min-h-11 items-center justify-between gap-2">
+                <a class="lnk num inline-flex min-h-11 items-center" href={`#ayah-${x.a}`}>
+                  {t(dict, "pages.surah.ayah", { n: x.a })}
+                </a>
+                <button
+                  type="button"
+                  class="reader-audio flex size-11 items-center justify-center rounded-md border border-rule text-accent hover:bg-card"
+                  data-audio-ayah={x.a}
+                  aria-label={t(dict, "pages.surah.play", { n: x.a })}
+                  aria-pressed="false"
+                  hidden
+                >
+                  <svg class="size-5 reader-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                  <svg class="size-5 reader-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zm6 0h4v14h-4z"></path></svg>
+                </button>
+              </div>
+              <p lang="ar" dir="rtl" class="ayah wrap-anywhere">
                 {x.ar}
               </p>
-              <p class="num mt-2 text-sm text-muted">
-                {x.a}. {sampleTr ? sampleTr[x.a - 1] : x.id}
+              <p class="mt-2 text-sm text-muted wrap-anywhere">
+                {texts ? texts[x.a - 1] : x.id}
               </p>
             </li>
           ))}
         </ol>
+        <p class="mt-5 text-sm text-muted">{t(dict, "about.attr.translation", { code: edition })}</p>
       </section>
     </div>
 
@@ -151,3 +172,21 @@ const jsonLd = [breadcrumb, learning];
     </nav>
   </main>
 </BaseLayout>
+
+<script>
+  import { initReaderAudio } from "../lib/quran/readerAudio";
+
+  const reader = document.querySelector<HTMLElement>("[data-reader]");
+  if (reader) initReaderAudio(reader);
+</script>
+
+<style>
+  .reader-ayah:target {
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .reader-audio[aria-pressed="false"] .reader-pause,
+  .reader-audio[aria-pressed="true"] .reader-play {
+    display: none;
+  }
+</style>
