@@ -66,7 +66,7 @@ export default function SettingsSheet({ open, onClose }: Props) {
         <label className={ROW}>
           <span>{t("settings.reciter")}</span>
           <select
-            className="field w-auto max-w-[60%]"
+            className="field w-auto max-w-[80%]"
             value={s.reciter}
             onChange={(e) => updateSettings({ reciter: e.target.value as typeof s.reciter })}
           >

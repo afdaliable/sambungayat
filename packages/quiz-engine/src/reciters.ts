@@ -4,6 +4,7 @@ export const RECITERS = [
   { id: "Husary_128kbps", name: "Mahmoud Khalil Al-Husary" },
   { id: "Abdul_Basit_Murattal_192kbps", name: "Abdul Basit (Murattal)" },
   { id: "Minshawy_Murattal_128kbps", name: "Mohamed Siddiq Al-Minshawi (Murattal)" },
+  { id: "Abdurrahmaan_As-Sudais_192kbps", name: "Abdurrahman Al-Sudais" },
 ] as const;
 
 export type ReciterId = (typeof RECITERS)[number]["id"];
