@@ -74,6 +74,7 @@ const contactHtml = rich(a("contact.p"), { contact: link(localePath(lang, "/kont
         </section>
       )
     }
+    <p id="support-app" class="sheet p-4" hidden>{a("support.app")}</p>
     </div>
   </main>
 </BaseLayout>
@@ -82,5 +83,6 @@ const contactHtml = rich(a("contact.p"), { contact: link(localePath(lang, "/kont
   // Play policy: no external payment links inside the Android app.
   if ((window as unknown as { Capacitor?: unknown }).Capacitor) {
     document.querySelector("[data-hide-in-app]")?.remove();
+    document.getElementById("support-app")?.removeAttribute("hidden");
   }
 </script>
