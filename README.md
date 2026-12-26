@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@sambungayat/quiz-engine?label=%40sambungayat%2Fquiz-engine)](https://www.npmjs.com/package/@sambungayat/quiz-engine) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-A free Quran memorization quiz with no login: Continue the Ayah, Previous Ayah, Complete the Ayah, Guess the Surah, Guess the Juz, and Guess the Ayah from Audio. Site: <https://sambungayat.com>
+A free Quran memorization quiz with no login: Continue the Ayah, Previous Ayah, Complete the Ayah, Guess the Surah, Guess the Juz, and Guess the Ayah from Audio. Site: <https://sambungayat.com> · Android: [Get it on Google Play](https://play.google.com/store/apps/details?id=com.sambungayat.app)
 
 Bahasa Indonesia: [README.id.md](README.id.md). Technical docs: [English](docs/developer-guide.md) · [Bahasa Indonesia](docs/developer-guide.id.md).
 
