@@ -83,7 +83,7 @@ export default function ResultView({
   const share = async () => {
     track("share_click", { where: "result" });
     const r = daily
-      ? await shareText(dailyShareText(daily.date, score, total))
+      ? await shareText(dailyShareText(daily.date, score, total, t))
       : await shareText(
           t("quiz.share_text", { mode: modeTitle, score, total }),
           `${SITE.url}${path("/")}`,
@@ -122,7 +122,7 @@ export default function ResultView({
               : undefined,
         },
         daily
-          ? dailyShareText(daily.date, score, total)
+          ? dailyShareText(daily.date, score, total, t)
           : t("quiz.share_text", { mode: modeTitle, score, total }),
       );
       if (r !== "canceled") {
@@ -268,7 +268,7 @@ export default function ResultView({
                 ? `${SITE.url}${path("/harian")}`
                 : `${SITE.url}${path("/")}`.replace(/\/$/, ""),
               daily
-                ? dailyShareText(daily.date, score, total)
+                ? dailyShareText(daily.date, score, total, t)
                 : t("quiz.share_social", { score, total, mode: modeTitle }),
             ).map((l) => (
               <a
