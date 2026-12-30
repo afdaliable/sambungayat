@@ -30,14 +30,17 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 export function initReaderCopy(reader: HTMLElement): void {
+  const announcement = reader
+    .closest("[data-reader-section]")
+    ?.querySelector<HTMLElement>("[data-copy-announcement]");
+  let announcementTimer: number | undefined;
   for (const button of reader.querySelectorAll<HTMLButtonElement>("[data-copy-ayah]")) {
     button.hidden = false;
   }
 
   reader.addEventListener("click", async ({ target }) => {
-    const button = target instanceof Element
-      ? target.closest<HTMLButtonElement>("[data-copy-ayah]")
-      : null;
+    const button =
+      target instanceof Element ? target.closest<HTMLButtonElement>("[data-copy-ayah]") : null;
     if (!button) return;
 
     const row = button.closest("[data-reading-ayah]");
@@ -48,8 +51,16 @@ export function initReaderCopy(reader: HTMLElement): void {
     if (!arabic || !translation || !reference || !status) return;
 
     const copied = await copyText(`${arabic}\n\n${translation}\n\n${reference}`);
-    status.textContent = copied
-      ? reader.dataset.copySuccess ?? ""
-      : reader.dataset.copyFailed ?? "";
+    const message = copied ? (reader.dataset.copySuccess ?? "") : (reader.dataset.copyFailed ?? "");
+
+    status.textContent = message;
+
+    if (announcement) {
+      window.clearTimeout(announcementTimer);
+      announcement.textContent = "";
+      announcementTimer = window.setTimeout(() => {
+        announcement.textContent = message;
+      }, 100);
+    }
   });
 }
