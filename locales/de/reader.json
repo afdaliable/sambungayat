@@ -6,5 +6,8 @@
   "empty": "Noch keine Vers-Lesezeichen.",
   "remove": "Entfernen",
   "removeNamed": "Lesezeichen entfernen: {ayah}",
-  "privacy": "Deine letzte Leseposition und deine Vers-Lesezeichen werden ebenfalls nur auf deinem Gerät gespeichert."
+  "privacy": "Deine letzte Leseposition und deine Vers-Lesezeichen werden ebenfalls nur auf deinem Gerät gespeichert.",
+  "copyAyah": "Vers {n} kopieren",
+  "copySuccess": "Vers kopiert.",
+  "copyFailed": "Vers konnte nicht kopiert werden."
 }

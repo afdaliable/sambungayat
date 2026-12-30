@@ -6,5 +6,8 @@
   "empty": "No ayah bookmarks yet.",
   "remove": "Remove",
   "removeNamed": "Remove bookmark: {ayah}",
-  "privacy": "Your last reading position and ayah bookmarks are also stored only on your device."
+  "privacy": "Your last reading position and ayah bookmarks are also stored only on your device.",
+  "copyAyah": "Copy ayah {n}",
+  "copySuccess": "Ayah copied.",
+  "copyFailed": "Could not copy ayah."
 }

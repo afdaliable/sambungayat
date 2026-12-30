@@ -6,5 +6,8 @@
   "empty": "Aucun verset favori pour le moment.",
   "remove": "Retirer",
   "removeNamed": "Retirer le favori : {ayah}",
-  "privacy": "Votre dernière position de lecture et vos versets favoris sont également conservés uniquement sur votre appareil."
+  "privacy": "Votre dernière position de lecture et vos versets favoris sont également conservés uniquement sur votre appareil.",
+  "copyAyah": "Copier le verset {n}",
+  "copySuccess": "Verset copié.",
+  "copyFailed": "Impossible de copier le verset."
 }

@@ -12,7 +12,6 @@ import ShareBar from "../components/ui/ShareBar.astro";
 import { SITE } from "../config/site";
 import type { SurahMeta } from "@sambungayat/quiz-engine/quran/types";
 import translations from "../../data/translations.json";
-
 interface Props {
   lang?: Lang;
   s: SurahMeta;
@@ -182,7 +181,8 @@ const jsonLd = [breadcrumb, learning];
           </button>
           <p role="status" data-audio-status={t(dict, "pages.surah.audioError")}></p>
         </div>
-        <ol class="rows mt-4" role="list" data-reader={s.n} data-ayah-counts={ayahCounts}>
+        <ol class="rows mt-4" role="list" data-reader={s.n} data-ayah-counts={ayahCounts} data-copy-success={t(dict, "reader.copySuccess")}
+data-copy-failed={t(dict, "reader.copyFailed")}>
           {readerVerses.map((x) => (
             <li id={`ayah-${x.a}`} class="reader-ayah scroll-mbs-4 px-2 py-4" data-reading-ayah={x.a}>
               <div class="flex min-h-11 flex-wrap items-center gap-2">
@@ -221,6 +221,19 @@ const jsonLd = [breadcrumb, learning];
                   >
                     <svg class="size-5 fill-none group-aria-pressed:fill-current" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"></path></svg>
                   </button>
+                  <button
+  type="button"
+  class="flex size-11 shrink-0 items-center justify-center rounded-md border border-rule text-accent hover:bg-card"
+  data-copy-ayah={x.a}
+  data-copy-reference={`${s.nameLatin} ${s.n}:${x.a}`}
+  aria-label={t(dict, "reader.copyAyah", { n: x.a })}
+  hidden
+>
+  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+    <rect x="8" y="8" width="12" height="12" rx="2" />
+    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+  </svg>
+</button>
                 </div>
               </div>
               <div data-audio-controls role="group" aria-labelledby={`ayah-label-${x.a}`} class="mb-2 flex flex-wrap gap-x-3 gap-y-2 text-sm text-muted" hidden>
@@ -248,6 +261,7 @@ const jsonLd = [breadcrumb, learning];
               <p class="reader-translation mt-2 text-sm text-muted wrap-anywhere">
                 {texts ? texts[x.a - 1] : x.id}
               </p>
+              <div role="status" class="text-sm text-muted" data-copy-status></div>
             </li>
           ))}
         </ol>
@@ -276,6 +290,7 @@ const jsonLd = [breadcrumb, learning];
   import { initReaderAudio } from "../lib/quran/readerAudio";
   import { initReaderMemorization } from "../lib/quran/readerMemorization";
   import { initReaderProgress } from "../lib/quran/readerProgress";
+  import { initReaderCopy } from "../lib/quran/readerCopy";
 
   const reader = document.querySelector<HTMLElement>("[data-reader]");
   const section = document.querySelector<HTMLElement>("[data-reader-section]");
@@ -283,6 +298,7 @@ const jsonLd = [breadcrumb, learning];
   if (reader && controls) initReaderMemorization(reader, controls);
   if (section) initReaderAudio(section);
   if (reader) initReaderProgress(reader);
+  if (reader) initReaderCopy(reader);
 </script>
 
 <style>

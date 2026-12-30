@@ -6,5 +6,8 @@
   "empty": "Belum ada penanda ayat.",
   "remove": "Hapus",
   "removeNamed": "Hapus penanda: {ayah}",
-  "privacy": "Posisi terakhir membaca dan penanda ayat juga hanya disimpan di perangkatmu."
+  "privacy": "Posisi terakhir membaca dan penanda ayat juga hanya disimpan di perangkatmu.",
+  "copyAyah": "Salin ayat {n}",
+  "copySuccess": "Ayat disalin.",
+  "copyFailed": "Gagal menyalin ayat."
 }

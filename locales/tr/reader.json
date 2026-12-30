@@ -6,5 +6,8 @@
   "empty": "Henüz ayet yer imi yok.",
   "remove": "Kaldır",
   "removeNamed": "Yer imini kaldır: {ayah}",
-  "privacy": "Son okuma konumunuz ve ayet yer imleriniz de yalnızca cihazınızda saklanır."
+  "privacy": "Son okuma konumunuz ve ayet yer imleriniz de yalnızca cihazınızda saklanır.",
+  "copyAyah": "{n}. ayeti kopyala",
+  "copySuccess": "Ayet kopyalandı.",
+  "copyFailed": "Ayet kopyalanamadı."
 }
