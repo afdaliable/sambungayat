@@ -186,6 +186,7 @@ const jsonLd = [breadcrumb, learning];
             data-audio-paused={t(dict, "reader.audioPaused")}
           ></p>
         </div>
+        <div role="status" class="sr-only" data-copy-announcement></div>
         <ol class="rows mt-4" role="list" data-reader={s.n} data-ayah-counts={ayahCounts} data-copy-success={t(dict, "reader.copySuccess")}
 data-copy-failed={t(dict, "reader.copyFailed")}>
           {readerVerses.map((x) => (
@@ -266,7 +267,7 @@ data-copy-failed={t(dict, "reader.copyFailed")}>
               <p class="reader-translation mt-2 text-sm text-muted wrap-anywhere">
                 {texts ? texts[x.a - 1] : x.id}
               </p>
-              <div role="status" class="text-sm text-muted" data-copy-status></div>
+              <div aria-hidden="true" class="text-sm text-muted" data-copy-status></div>
             </li>
           ))}
         </ol>
