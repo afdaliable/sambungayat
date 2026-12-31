@@ -132,6 +132,15 @@ test("student sends score tag and teacher recap parses it", async ({ page }) => 
   await page.getByLabel("Tempel pesan dari grup WhatsApp").fill(`[10:00] Budi: ${clip}`);
   await expect(page.getByRole("cell", { name: "Budi" })).toBeVisible();
   await expect(page.getByRole("cell", { name: "kls1" })).toBeVisible();
+
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Unduh CSV" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("sambungayat-recap.csv");
+  expect(await readFile(await download.path(), "utf8")).toMatch(
+    /^\uFEFFNama,Skor,Jumlah soal,Kode kuis\r\nBudi,\d,5,kls1\r\n$/,
+  );
 });
 
 test("audio saved for offline is served from the cache by the service worker", async ({

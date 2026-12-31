@@ -19,5 +19,6 @@
   "recap.students.other": "{n} santri",
   "recap.name": "Nama",
   "recap.score": "Skor",
-  "recap.code": "Kode kuis"
+  "recap.code": "Kode kuis",
+  "recap.download": "Unduh CSV"
 }

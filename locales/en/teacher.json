@@ -19,5 +19,6 @@
   "recap.students.other": "{n} students",
   "recap.name": "Name",
   "recap.score": "Score",
-  "recap.code": "Quiz code"
+  "recap.code": "Quiz code",
+  "recap.download": "Download CSV"
 }

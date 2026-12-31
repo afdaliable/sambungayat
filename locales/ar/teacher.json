@@ -23,5 +23,6 @@
   "recap.students.other": "{n} طالب",
   "recap.name": "الاسم",
   "recap.score": "الدرجة",
-  "recap.code": "رمز الاختبار"
+  "recap.code": "رمز الاختبار",
+  "recap.download": "تنزيل CSV"
 }

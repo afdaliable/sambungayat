@@ -19,5 +19,6 @@
   "recap.students.other": "{n} öğrenci",
   "recap.name": "Ad",
   "recap.score": "Skor",
-  "recap.code": "Sınav kodu"
+  "recap.code": "Sınav kodu",
+  "recap.download": "CSV indir"
 }
