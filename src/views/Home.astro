@@ -139,6 +139,19 @@ const faqMoreHtml = rich(h("faq.more"), {
         <p class="measure text-lg">{h("intro", { total: fmt(totalAyah) })}</p>
         <div class="grid gap-3">
           <ContinueReading lang={lang} />
+          <a
+            href={SITE.playUrl}
+            rel="noopener"
+            hidden
+            data-android-only
+            class="sheet group flex items-center gap-4 p-4 hover:border-accent"
+          >
+            <span class="flex-1">
+              <span class="block text-lg font-extrabold text-accent">{h("app.title")}</span>
+              <span class="block text-sm text-muted">{h("app.desc")}</span>
+            </span>
+            <svg class="size-5 shrink-0 text-accent rtl:-scale-x-100" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
           <a href={localePath(lang, "/harian")} class="sheet group flex items-center gap-4 p-4 hover:border-accent">
             <span class="flex-1">
               <span class="block text-lg font-extrabold text-accent">{h("daily.title")}</span>
@@ -277,6 +290,12 @@ const faqMoreHtml = rich(h("faq.more"), {
 
   // Play/Apple policy: no external payment links inside the app.
   if (isNative()) document.querySelector("[data-hide-in-app]")?.remove();
+  // Play card: only for Android browsers, never inside the app itself.
+  const play = document.querySelector<HTMLElement>("[data-android-only]");
+  if (play) {
+    if (!isNative() && /android/i.test(navigator.userAgent)) play.hidden = false;
+    else play.remove();
+  }
 
   // "Pengaturan lengkap" opens the full setup in place (loaded on demand). Without JS the link goes to /kuis.
   const moreLink = document.querySelector<HTMLAnchorElement>('#home-more a[href$="/kuis"]');

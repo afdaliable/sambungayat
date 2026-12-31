@@ -13,6 +13,9 @@ export const SITE = {
   donateUrl: "https://github.com/sponsors/afdaliable",
   /** Indonesian donation page (QRIS, e-wallets); has the public iOS-fee goal. */
   trakteerUrl: "https://trakteer.id/sambungayat",
+  /** Google Play listing; the referrer tags installs that start on the website. */
+  playUrl:
+    "https://play.google.com/store/apps/details?id=com.sambungayat.app&referrer=utm_source%3Dsambungayat.com%26utm_medium%3Dweb",
 } as const;
 
 export const MODES = [

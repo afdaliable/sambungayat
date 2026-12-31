@@ -60,5 +60,7 @@
   "share.heading": "Invita a tus amigos a practicar",
   "stats.quizzes": "Cuestionarios completados",
   "stats.week": "Cuestionarios en los últimos 7 días",
-  "stats.note": "Contador anónimo, sin cookies. No se envían nombres ni respuestas."
+  "stats.note": "Contador anónimo, sin cookies. No se envían nombres ni respuestas.",
+  "app.title": "Instalar en Android",
+  "app.desc": "La app de Android en Google Play, con recordatorio diario y audio sin conexión."
 }

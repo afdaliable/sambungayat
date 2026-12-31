@@ -60,5 +60,7 @@
   "share.heading": "Arkadaşlarını çalışmaya davet et",
   "stats.quizzes": "Tamamlanan sınavlar",
   "stats.week": "Son 7 günde sınavlar",
-  "stats.note": "Anonim sayaç, çerez yok. Ad veya yanıt gönderilmez."
+  "stats.note": "Anonim sayaç, çerez yok. Ad veya yanıt gönderilmez.",
+  "app.title": "Android'de edinin",
+  "app.desc": "Google Play'de Android uygulaması: günlük hatırlatıcı ve çevrimdışı ses ile."
 }

@@ -60,5 +60,7 @@
   "share.heading": "Invite your friends to practice",
   "stats.quizzes": "Quizzes completed",
   "stats.week": "Quizzes in the last 7 days",
-  "stats.note": "Anonymous counter, no cookies. No names or answers are sent."
+  "stats.note": "Anonymous counter, no cookies. No names or answers are sent.",
+  "app.title": "Get it on Android",
+  "app.desc": "The Android app on Google Play, with a daily reminder and offline audio."
 }

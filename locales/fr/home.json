@@ -60,5 +60,7 @@
   "share.heading": "Invitez vos amis à s’entraîner",
   "stats.quizzes": "Quiz terminés",
   "stats.week": "Quiz des 7 derniers jours",
-  "stats.note": "Compteur anonyme, sans cookie. Aucun nom ni réponse n'est envoyé."
+  "stats.note": "Compteur anonyme, sans cookie. Aucun nom ni réponse n'est envoyé.",
+  "app.title": "Installer sur Android",
+  "app.desc": "L'application Android sur Google Play, avec rappel quotidien et audio hors ligne."
 }

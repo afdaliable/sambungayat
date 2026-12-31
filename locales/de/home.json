@@ -60,5 +60,7 @@
   "share.heading": "Lade Freunde zum Üben ein",
   "stats.quizzes": "Abgeschlossene Quizze",
   "stats.week": "Quizze in den letzten 7 Tagen",
-  "stats.note": "Anonymer Zähler, keine Cookies. Es werden weder Namen noch Antworten gesendet."
+  "stats.note": "Anonymer Zähler, keine Cookies. Es werden weder Namen noch Antworten gesendet.",
+  "app.title": "Auf Android installieren",
+  "app.desc": "Die Android-App bei Google Play, mit täglicher Erinnerung und Offline-Audio."
 }
