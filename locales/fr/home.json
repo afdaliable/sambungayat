@@ -2,6 +2,7 @@
   "title": "Sambung Ayat - Quiz gratuit de mémorisation du Coran",
   "tagline": "Entraînez votre mémorisation du Coran avec 6 types de quiz",
   "description": "Un quiz gratuit de mémorisation du Coran : continuer le verset, deviner la sourate, compléter le verset et reconnaître un verset à l’audio. Sans connexion, utilisable hors ligne.",
+  "popular.heading": "Sourates populaires",
   "intro": "Continuez le verset, devinez la sourate, complétez le verset, reconnaissez-le à l’audio, devinez le juz ou le verset précédent. Choisissez le mode et la portée qui vous conviennent ; cinq minutes par jour suffisent pour entretenir votre mémorisation parmi {total} versets, 114 sourates et 30 juz. Gratuit, sans connexion, sans publicité.",
   "example.heading": "Exemple de question (mode Continuer le verset) : quel verset vient ensuite ?",
   "example.ref": "Al-Ikhlas, verset {a}",

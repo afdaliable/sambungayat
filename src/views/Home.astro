@@ -18,7 +18,9 @@ const h = (key: string, vars?: Record<string, string | number>) => t(dict, `home
 const aboutDict = getDict(lang, ["about"]);
 const sup = (key: string) => t(aboutDict, `about.support.${key}`);
 
-const totalAyah = readerIndex().reduce((sum, s) => sum + s.ayahCount, 0);
+const surahs = readerIndex();
+const popularSurahs = [1, 36, 67, 55, 18, 112, 113, 114].map((n) => surahs[n - 1]!);
+const totalAyah = surahs.reduce((sum, s) => sum + s.ayahCount, 0);
 const fmt = (n: number) => n.toLocaleString(LANGS[lang].locale);
 
 const steps = [1, 2, 3].map((n) => ({ t: h(`how.${n}.t`), d: h(`how.${n}.d`) }));
@@ -149,6 +151,22 @@ const faqMoreHtml = rich(h("faq.more"), {
           </a>
         </div>
       </div>
+
+      <section class="mt-10" aria-labelledby="popular-surahs">
+        <h2 id="popular-surahs" class="sub">{h("popular.heading")}</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {popularSurahs.map(({ slug, nameLatin }) => (
+            <li>
+              <a
+                class="sheet flex min-h-11 items-center justify-center px-2 py-3 text-center font-bold text-accent hover:border-accent"
+                href={localePath(lang, `/surah/${slug}`)}
+              >
+                <bdi>{nameLatin}</bdi>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div class="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-14">
         <section aria-labelledby="cara">

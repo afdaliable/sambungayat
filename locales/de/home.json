@@ -2,6 +2,7 @@
   "title": "Sambung Ayat – Kostenloses Koran-Auswendiglern-Quiz",
   "tagline": "Trainiere dein Koran-Auswendiglernen mit 6 Quizarten",
   "description": "Ein kostenloses Quiz zum Koran-Auswendiglernen: Vers fortsetzen, Sure erraten, Vers vervollständigen und Vers per Audio erkennen. Ohne Anmeldung, auch offline nutzbar.",
+  "popular.heading": "Beliebte Suren",
   "intro": "Vers fortsetzen, Sure erraten, Vers vervollständigen, per Audio erkennen, Dschuz erraten oder den vorherigen Vers erraten. Wähle Modus und Umfang; fünf Minuten am Tag genügen, um {total} Verse, 114 Suren und 30 Dschuz frisch zu halten. Kostenlos, ohne Anmeldung, ohne Werbung.",
   "example.heading": "Beispielfrage (Modus „Vers fortsetzen“): Welcher Vers kommt als Nächstes?",
   "example.ref": "Al-Ikhlas, Vers {a}",

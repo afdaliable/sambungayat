@@ -2,6 +2,7 @@
   "title": "Sambung Ayat - Free Quran Memorization Quiz",
   "tagline": "Practice your Quran memorization with 6 kinds of quizzes",
   "description": "A free Quran memorization quiz: continue the ayah, guess the surah, complete the ayah, and identify an ayah from audio. No login, works offline.",
+  "popular.heading": "Popular surahs",
   "intro": "Continue the ayah, guess the surah, complete the ayah, identify from audio, guess the juz, or guess the previous ayah. Pick the mode and scope you want; five minutes a day is enough to keep your memorization fresh across {total} ayahs, 114 surahs, and 30 juz. Free, no login, no ads.",
   "example.heading": "Sample question (Continue the Ayah mode): which ayah comes next?",
   "example.ref": "Al-Ikhlas, ayah {a}",
