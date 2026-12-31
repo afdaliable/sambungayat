@@ -18,5 +18,6 @@
   "recap.students.other": "{n} pelajar",
   "recap.name": "Nama",
   "recap.score": "Skor",
-  "recap.code": "Kod kuiz"
+  "recap.code": "Kod kuiz",
+  "recap.download": "Muat turun CSV"
 }

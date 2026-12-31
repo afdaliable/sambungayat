@@ -19,5 +19,6 @@
   "recap.students.other": "{n} विद्यार्थी",
   "recap.name": "नाम",
   "recap.score": "स्कोर",
-  "recap.code": "क्विज़ कोड"
+  "recap.code": "क्विज़ कोड",
+  "recap.download": "CSV डाउनलोड करें"
 }

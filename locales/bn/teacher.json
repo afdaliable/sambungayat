@@ -19,5 +19,6 @@
   "recap.students.other": "{n} জন শিক্ষার্থী",
   "recap.name": "নাম",
   "recap.score": "স্কোর",
-  "recap.code": "কুইজ কোড"
+  "recap.code": "কুইজ কোড",
+  "recap.download": "CSV ডাউনলোড করুন"
 }

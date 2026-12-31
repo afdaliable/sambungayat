@@ -21,5 +21,6 @@
   "recap.students.other": "{n} ученика",
   "recap.name": "Имя",
   "recap.score": "Результат",
-  "recap.code": "Код викторины"
+  "recap.code": "Код викторины",
+  "recap.download": "Скачать CSV"
 }
